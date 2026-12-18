@@ -18,6 +18,7 @@ export const SubjectPage: React.FC<SubjectPageProps> = ({
 }) => {
   const [filterDifficulty, setFilterDifficulty] = useState<string>('all');
   const [filterGrade, setFilterGrade] = useState<'all' | '11' | '12'>('all');
+  const [showRecordGuide, setShowRecordGuide] = useState(false);
 
   const lab = LABORATORIES.find((l) => l.id === subjectId) || LABORATORIES[0];
   const experiments = EXPERIMENTS.filter((e) => e.subjectId === subjectId);
@@ -79,6 +80,28 @@ export const SubjectPage: React.FC<SubjectPageProps> = ({
             </div>
           </div>
         </div>
+      </div>
+
+      <div className="mb-6">
+        <button onClick={() => setShowRecordGuide((value) => !value)} aria-expanded={showRecordGuide} className="inline-flex items-center gap-2 rounded-xl border border-sky-500/20 bg-slate-900/70 px-4 py-2.5 text-xs font-semibold text-sky-300 hover:border-sky-400/50">
+          <BookOpen className="h-4 w-4" /> {showRecordGuide ? 'Hide' : 'Open'} NEB practical record guide
+        </button>
+        {showRecordGuide && <div className="mt-3 rounded-2xl border border-slate-800 bg-slate-900/70 p-5">
+          <h3 className="text-sm font-bold text-white">Practical record structure</h3>
+          <p className="mt-1 text-xs text-slate-400">Use this structure for lab experiments, computer practicals and project work. Follow your teacher’s subject-specific instructions.</p>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              ['01 • Objective', 'State what you are investigating or building.'],
+              ['02 • Materials / setup', 'List apparatus, software, tools or datasets.'],
+              ['03 • Method', 'Record the procedure or steps in order.'],
+              ['04 • Observation', 'Write readings, outputs, screenshots or findings.'],
+              ['05 • Analysis', 'Show calculations, tables, graphs or debugging notes.'],
+              ['06 • Conclusion', 'Explain what the results demonstrate.'],
+              ['07 • Errors / precautions', 'Note limitations, safety and ways to improve accuracy.'],
+              ['08 • Viva / reflection', 'Prepare to explain the objective, method and result.'],
+            ].map(([heading, detail]) => <div key={heading} className="rounded-xl border border-slate-800 bg-slate-950 p-3"><div className="text-xs font-bold text-cyan-300">{heading}</div><p className="mt-1 text-[11px] leading-5 text-slate-400">{detail}</p></div>)}
+          </div>
+        </div>}
       </div>
 
       {/* Experiment Filtering */}
