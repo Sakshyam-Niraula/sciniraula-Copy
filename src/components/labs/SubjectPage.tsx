@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { LABORATORIES, EXPERIMENTS } from '../../data/laboratories';
 import { SubjectId, UserProgress } from '../../types';
-import { ArrowLeft, Play, Bookmark, CheckCircle, Atom, Sigma, FlaskConical, Dna, Cpu, Clock, Target, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, Play, Bookmark, CheckCircle, Atom, Sigma, FlaskConical, Dna, Cpu, Clock, Target, ShieldCheck, BookOpen } from 'lucide-react';
 
 interface SubjectPageProps {
   subjectId: SubjectId;
