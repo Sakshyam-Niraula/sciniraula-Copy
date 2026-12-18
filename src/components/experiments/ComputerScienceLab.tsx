@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Binary, Code2, Cpu, Database, Globe, Network, ShieldCheck, Table2 } from 'lucide-react';
+import { Binary, Code2, Cpu, Database, Globe, Network, ShieldCheck } from 'lucide-react';
 
 type LabTab = 'systems' | 'number' | 'logic' | 'programming' | 'web' | 'database' | 'network' | 'security';
 type Gate = 'AND' | 'OR' | 'XOR' | 'NAND' | 'NOR' | 'NOT';
@@ -75,7 +75,7 @@ export const ComputerScienceLab: React.FC = () => {
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-sky-400/20 bg-sky-400/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-sky-300">
-              <Cpu className="h-3.5 w-3.5" /> NEB Computer Science • Grades 11–12
+              <Cpu className="h-3.5 w-3.5" /> NEB Computer Science • Com.231 / Com.232
             </div>
             <h2 className="text-2xl font-extrabold text-white sm:text-3xl">Computer Science Practice Studio</h2>
             <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-300">Explore computer systems, number conversion, Boolean logic, algorithms, web development, databases and networking through guided interactive tasks.</p>
@@ -91,7 +91,7 @@ export const ComputerScienceLab: React.FC = () => {
         {TAB_ITEMS.map((item) => {
           const Icon = item.icon;
           return <button key={item.id} onClick={() => setTab(item.id)} className={`inline-flex shrink-0 items-center gap-2 rounded-xl border px-3 py-2.5 text-xs font-semibold transition-colors ${tab === item.id ? 'border-sky-400 bg-sky-500 text-slate-950' : 'border-slate-800 bg-slate-900 text-slate-300 hover:border-slate-600'}`}>
-            <Icon className="h-4 w-4" />{item.label}
+            <Icon className="h-4 w-4" /><span>{item.label}<span className="ml-1.5 text-[9px] opacity-70">{item.grade}</span></span>
           </button>;
         })}
       </div>
@@ -179,9 +179,9 @@ export const ComputerScienceLab: React.FC = () => {
           {showAlgorithm && <ol className="mt-4 list-decimal space-y-2 pl-5 text-sm text-slate-300"><li>Start and read A, B and C.</li><li>Set largest = A.</li><li>If B is greater than largest, set largest = B.</li><li>If C is greater than largest, set largest = C.</li><li>Display largest and stop.</li></ol>}
         </div>
         <div className="mt-4 rounded-xl border border-slate-800 bg-slate-950 p-4">
-          <div className="text-xs font-bold uppercase tracking-wider text-slate-400">Python example • reference only</div>
-          <pre className="mt-3 overflow-x-auto text-xs leading-6 text-emerald-300"><code>{'a = 12\nb = 7\nc = 19\nlargest = max(a, b, c)\nprint(largest)  # 19'}</code></pre>
-          <p className="mt-2 text-xs text-slate-500">This studio explains sample code; it does not execute arbitrary code.</p>
+          <div className="text-xs font-bold uppercase tracking-wider text-slate-400">C programming example • reference only</div>
+          <pre className="mt-3 overflow-x-auto text-xs leading-6 text-emerald-300"><code>{'#include <stdio.h>\nint main(void) {\n  int a = 12, b = 7, c = 19;\n  int largest = a;\n  if (b > largest) largest = b;\n  if (c > largest) largest = c;\n  printf("%d\\n", largest);\n  return 0;\n}'}</code></pre>
+          <p className="mt-2 text-xs text-slate-500">Grade 11 introduces C fundamentals; Grade 12 extends programming with functions, pointers, structures and file handling. This studio explains sample code but does not execute arbitrary code.</p>
         </div>
       </section>}
 
