@@ -22,6 +22,8 @@ export const SubjectPage: React.FC<SubjectPageProps> = ({
 
   const lab = LABORATORIES.find((l) => l.id === subjectId) || LABORATORIES[0];
   const experiments = EXPERIMENTS.filter((e) => e.subjectId === subjectId);
+  const activeCount = experiments.filter((e) => e.status === 'active').length;
+  const upcomingCount = experiments.filter((e) => e.status === 'upcoming').length;
 
   const filtered = experiments.filter((e) => {
     if (filterDifficulty !== 'all' && e.difficulty !== filterDifficulty) return false;
@@ -71,11 +73,11 @@ export const SubjectPage: React.FC<SubjectPageProps> = ({
 
           <div className="flex flex-col sm:flex-row gap-3">
             <div className="p-4 rounded-xl bg-slate-900/80 border border-slate-800 text-center min-w-[120px]">
-              <div className="text-2xl font-mono-num font-bold text-white">{lab.activeCount}</div>
+              <div className="text-2xl font-mono-num font-bold text-white">{activeCount}</div>
               <div className="text-[11px] text-slate-400">Active Workspaces</div>
             </div>
             <div className="p-4 rounded-xl bg-slate-900/80 border border-slate-800 text-center min-w-[120px]">
-              <div className="text-2xl font-mono-num font-bold text-slate-400">{lab.upcomingCount}</div>
+              <div className="text-2xl font-mono-num font-bold text-slate-400">{upcomingCount}</div>
               <div className="text-[11px] text-slate-400">Roadmap Labs</div>
             </div>
           </div>
