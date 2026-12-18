@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Binary, Code2, Cpu, Database, Globe, Network, ShieldCheck } from 'lucide-react';
+import { ProgrammingPracticeLab } from './ProgrammingPracticeLab';
 
 type LabTab = 'systems' | 'number' | 'logic' | 'programming' | 'web' | 'database' | 'network' | 'security';
 type Gate = 'AND' | 'OR' | 'XOR' | 'XNOR' | 'NAND' | 'NOR' | 'NOT';
@@ -23,8 +24,10 @@ const TAB_ITEMS: { id: LabTab; label: string; grade: string; icon: React.Element
   { id: 'security', label: 'Digital safety', grade: 'Grade 11', icon: ShieldCheck },
 ];
 
-export const ComputerScienceLab: React.FC = () => {
-  const [tab, setTab] = useState<LabTab>('number');
+type ComputerScienceLabProps = { experimentId?: string };
+
+export const ComputerScienceLab: React.FC<ComputerScienceLabProps> = ({ experimentId }) => {
+  const [tab, setTab] = useState<LabTab>(experimentId?.startsWith('cs-programming-') ? 'programming' : 'number');
   const [base, setBase] = useState<Base>(10);
   const [numberInput, setNumberInput] = useState('42');
   const [binaryA, setBinaryA] = useState('1010');
@@ -187,28 +190,8 @@ export const ComputerScienceLab: React.FC = () => {
         </div>
       </section>}
 
-      {tab === 'programming' && <section className="rounded-2xl border border-slate-800 bg-slate-900/70 p-5 sm:p-6">
-        <h3 className="text-lg font-bold text-white">Algorithm design practice</h3>
-        <p className="mt-1 text-sm text-slate-400">Plan a solution before translating it into a programming language.</p>
-        <div className="mt-5 rounded-xl border border-slate-800 bg-slate-950 p-4">
-          <div className="text-xs font-bold uppercase tracking-wider text-sky-300">Task</div>
-          <p className="mt-2 text-sm text-white">Design an algorithm to find the largest of three input numbers.</p>
-          <button onClick={() => setShowAlgorithm((value) => !value)} className="mt-4 rounded-lg bg-sky-500 px-4 py-2 text-xs font-bold text-slate-950">{showAlgorithm ? 'Hide solution' : 'Reveal sample algorithm'}</button>
-          {showAlgorithm && <ol className="mt-4 list-decimal space-y-2 pl-5 text-sm text-slate-300"><li>Start and read A, B and C.</li><li>Set largest = A.</li><li>If B is greater than largest, set largest = B.</li><li>If C is greater than largest, set largest = C.</li><li>Display largest and stop.</li></ol>}
-        </div>
-        <div className="mt-4 rounded-xl border border-slate-800 bg-slate-950 p-4">
-          <div className="text-xs font-bold uppercase tracking-wider text-slate-400">C programming example • reference only</div>
-          <pre className="mt-3 overflow-x-auto text-xs leading-6 text-emerald-300"><code>{'#include <stdio.h>\nint main(void) {\n  int a = 12, b = 7, c = 19;\n  int largest = a;\n  if (b > largest) largest = b;\n  if (c > largest) largest = c;\n  printf("%d\\n", largest);\n  return 0;\n}'}</code></pre>
-          <p className="mt-2 text-xs text-slate-500">Grade 11 introduces C fundamentals; Grade 12 extends programming with functions, pointers, structures and file handling. This studio explains sample code but does not execute arbitrary code.</p>
-        </div>
-      </section>}
+      {tab === 'programming' && <ProgrammingPracticeLab initialModule={experimentId?.replace('cs-programming-', '')} />}
 
-      {tab === 'programming' && (
-        <div className="mt-4 grid gap-3 sm:grid-cols-2">
-          <div className="rounded-xl border border-slate-800 bg-slate-950 p-4"><div className="text-xs font-bold text-cyan-300">Grade 12 • Object-oriented programming</div><p className="mt-2 text-xs leading-5 text-slate-400">Review classes, objects, attributes, methods, encapsulation and the difference between procedural and object-oriented approaches.</p></div>
-          <div className="rounded-xl border border-slate-800 bg-slate-950 p-4"><div className="text-xs font-bold text-cyan-300">Grade 12 • Software development process</div><p className="mt-2 text-xs leading-5 text-slate-400">Plan a small project through requirements, design, implementation, testing, documentation and maintenance.</p></div>
-        </div>
-      )}
       {tab === 'web' && <section className="rounded-2xl border border-slate-800 bg-slate-900/70 p-5 sm:p-6">
         <h3 className="text-lg font-bold text-white">HTML and CSS mini studio</h3>
         <p className="mt-1 text-sm text-slate-400">Edit the markup and styles, then inspect the isolated preview. JavaScript is disabled in the preview.</p>
