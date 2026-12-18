@@ -4,14 +4,30 @@ export type McqSet = { grade: 11 | 12; subject: string; questions: McqQuestion[]
 // Original revision questions written for SciNiraula. These are not copied from NEB papers.
 export const NEB_MCQ_BANK: McqSet[] = [
   { grade: 11, subject: "Physics", questions: [
-    { q: "Which physical quantity is the rate of change of displacement?", options: ["Speed", "Velocity", "Acceleration", "Momentum"], answer: 1, explanation: "Velocity is the rate of change of displacement with time." },
-    { q: "The dimensional formula of force is:", options: ["[MLT⁻¹]", "[MLT⁻²]", "[ML²T⁻²]", "[M⁰LT⁻²]"], answer: 1, explanation: "Force = mass × acceleration, so its dimensions are [MLT⁻²]." },
-    { q: "The SI unit of work is:", options: ["Watt", "Newton", "Joule", "Pascal"], answer: 2, explanation: "Work is measured in joules (J)." }
+    { q: "The dimensions of impulse are:", options: ["[MLT⁻¹]","[MLT⁻²]","[ML²T⁻²]","[M⁰LT⁻¹]"], answer: 0, explanation: "Impulse equals change in momentum, so its dimensions are [MLT⁻¹]." },
+    { q: "Two perpendicular forces of 6 N and 8 N act on a body. Their resultant is:", options: ["2 N","10 N","14 N","48 N"], answer: 1, explanation: "The resultant is √(6² + 8²) = 10 N." },
+    { q: "A body starts from rest and accelerates at 2 m/s² for 5 s. Its final velocity is:", options: ["2 m/s","5 m/s","10 m/s","20 m/s"], answer: 2, explanation: "Using v = u + at gives 0 + 2 × 5 = 10 m/s." },
+    { q: "The area under a velocity-time graph represents:", options: ["Acceleration","Displacement","Force","Momentum"], answer: 1, explanation: "The signed area under a velocity-time graph gives displacement." },
+    { q: "A 2 kg body moves at 4 m/s. Its kinetic energy is:", options: ["4 J","8 J","16 J","32 J"], answer: 2, explanation: "K = ½mv² = 16 J." },
+    { q: "For a projectile on level ground, range is maximum at an angle of:", options: ["30°","45°","60°","90°"], answer: 1, explanation: "Range is proportional to sin 2θ, which is maximum at 2θ = 90°." },
+    { q: "A 10 N force acts at 60° to a displacement of 4 m. Work done is:", options: ["10 J","20 J","30 J","40 J"], answer: 1, explanation: "W = Fs cos θ = 10 × 4 × 0.5 = 20 J." },
+    { q: "A spring of force constant 200 N/m is stretched by 0.10 m. Its stored energy is:", options: ["0.5 J","1 J","2 J","10 J"], answer: 1, explanation: "U = ½kx² = 1 J." },
+    { q: "At a height equal to Earth's radius above its surface, g is approximately:", options: ["g","g/2","g/4","2g"], answer: 2, explanation: "The distance from Earth's centre is 2R, so g' = g/4." },
+    { q: "A wave has frequency 50 Hz and wavelength 2 m. Its speed is:", options: ["25 m/s","50 m/s","100 m/s","200 m/s"], answer: 2, explanation: "Wave speed v = fλ = 100 m/s." },
+    { q: "A measured value is 2.0 cm while the accepted value is 2.1 cm. Percentage error is approximately:", options: ["2.4%","4.8%","9.1%","10.0%"], answer: 1, explanation: "Percentage error = (0.1/2.1) × 100 ≈ 4.8%." }
   ]},
   { grade: 12, subject: "Physics", questions: [
-    { q: "The radius of gyration k is related to moment of inertia I and mass m by:", options: ["k = I/m", "k = √(I/m)", "k = m/I", "k = I m"], answer: 1, explanation: "Since I = mk², k = √(I/m)." },
-    { q: "In an isothermal process for an ideal gas, which quantity remains constant?", options: ["Pressure", "Volume", "Temperature", "Density"], answer: 2, explanation: "An isothermal process takes place at constant temperature." },
-    { q: "In Young’s double-slit experiment, fringe width increases if:", options: ["Slit separation increases", "Wavelength decreases", "Screen distance increases", "Wavelength becomes zero"], answer: 2, explanation: "Fringe width β = λD/d, so increasing D increases β." }
+    { q: "The SI unit of magnetic flux is:", options: ["Tesla","Weber","Henry","Farad"], answer: 1, explanation: "Magnetic flux is measured in weber (Wb)." },
+    { q: "For an ideal gas in an isothermal process, the change in internal energy is:", options: ["Positive","Negative","Zero","Infinite"], answer: 2, explanation: "For an ideal gas, internal energy depends only on temperature." },
+    { q: "The rms speed of gas molecules is proportional to:", options: ["T","√T","1/T","1/√T"], answer: 1, explanation: "The rms speed is proportional to the square root of absolute temperature." },
+    { q: "In simple harmonic motion, acceleration is:", options: ["Constant","Proportional to displacement and opposite in direction","Proportional to velocity","Always zero"], answer: 1, explanation: "For SHM, a = −ω²x." },
+    { q: "The fringe width in Young's double-slit experiment is:", options: ["λd/D","λD/d","dD/λ","D/(λd)"], answer: 1, explanation: "Fringe width β = λD/d." },
+    { q: "If incident light frequency is below threshold frequency, photoelectric emission:", options: ["Occurs at high intensity","Occurs after a delay","Does not occur","Occurs with zero kinetic energy"], answer: 2, explanation: "Photoemission requires frequency at least equal to threshold frequency." },
+    { q: "A transformer has 500 primary turns and 100 secondary turns. If primary voltage is 220 V, secondary voltage is:", options: ["22 V","44 V","110 V","440 V"], answer: 1, explanation: "Vs/Vp = Ns/Np, so Vs = 44 V." },
+    { q: "The de Broglie wavelength is inversely proportional to:", options: ["Charge","Momentum","Kinetic energy only","Velocity squared"], answer: 1, explanation: "The de Broglie relation is λ = h/p." },
+    { q: "A radioactive sample has a half-life of 4 days. The fraction remaining after 12 days is:", options: ["1/2","1/4","1/8","1/16"], answer: 2, explanation: "Twelve days is three half-lives, leaving (1/2)³ = 1/8." },
+    { q: "At resonance in a series LCR circuit, impedance is:", options: ["Maximum","Minimum and equal to R","Zero for all R","Equal to XL + XC"], answer: 1, explanation: "At resonance, inductive and capacitive reactances cancel." },
+    { q: "A convex lens forms a real image twice the object's size. If object distance is 15 cm, image distance magnitude is:", options: ["7.5 cm","15 cm","30 cm","45 cm"], answer: 2, explanation: "Magnification magnitude is v/u = 2, so image distance is 30 cm." }
   ]},
   { grade: 11, subject: "Chemistry", questions: [
     { q: "The atomic number of an element equals the number of:", options: ["Neutrons", "Protons", "Nucleons", "Electron shells"], answer: 1, explanation: "Atomic number is defined by the number of protons in the nucleus." },
@@ -44,14 +60,26 @@ export const NEB_MCQ_BANK: McqSet[] = [
     { q: "∫1 dx equals:", options: ["1", "x + C", "x² + C", "0"], answer: 1, explanation: "The antiderivative of 1 is x plus a constant." }
   ]},
   { grade: 11, subject: "Computer Science", questions: [
-    { q: "Which component executes instructions in a computer?", options: ["Monitor", "CPU", "Keyboard", "Printer"], answer: 1, explanation: "The CPU processes instructions and coordinates operations." },
-    { q: "Which of these is an input device?", options: ["Monitor", "Speaker", "Keyboard", "Projector"], answer: 2, explanation: "A keyboard sends data and commands into a computer." },
-    { q: "The binary number system has base:", options: ["2", "8", "10", "16"], answer: 0, explanation: "Binary uses only the digits 0 and 1." }
+    { q: "Which unit performs arithmetic and logical operations?", options: ["Control unit","ALU","RAM","Input unit"], answer: 1, explanation: "The arithmetic logic unit performs arithmetic and logical operations." },
+    { q: "The binary equivalent of decimal 25 is:", options: ["11001","10101","11100","10011"], answer: 0, explanation: "25 = 16 + 8 + 1, giving binary 11001." },
+    { q: "Which is a universal logic gate?", options: ["AND","OR","NAND","XOR"], answer: 2, explanation: "NAND gates can be combined to implement any Boolean function." },
+    { q: "Which memory is volatile?", options: ["ROM","RAM","SSD","DVD"], answer: 1, explanation: "RAM normally loses its contents when power is removed." },
+    { q: "Starting an operating system when a computer is switched on is called:", options: ["Debugging","Booting","Formatting","Compiling"], answer: 1, explanation: "Booting loads the operating system and starts system services." },
+    { q: "Which translator converts a high-level program into machine code before execution?", options: ["Compiler","Text editor","Device driver","File manager"], answer: 0, explanation: "A compiler translates source code into a target program." },
+    { q: "In a spreadsheet, $B$4 is an example of:", options: ["Relative reference","Absolute reference","Mixed reference","External reference"], answer: 1, explanation: "The dollar signs lock both the column and row." },
+    { q: "Which topology connects each device to a central hub or switch?", options: ["Bus","Ring","Star","Mesh"], answer: 2, explanation: "Star topology uses a central connecting device." },
+    { q: "Which protocol is used to transfer web pages securely?", options: ["HTTP","HTTPS","FTP","SMTP"], answer: 1, explanation: "HTTPS protects HTTP communication using TLS." }
   ]},
   { grade: 12, subject: "Computer Science", questions: [
-    { q: "Which SQL command retrieves data from a table?", options: ["UPDATE", "SELECT", "DELETE", "INSERT"], answer: 1, explanation: "SELECT is used to query and retrieve records." },
-    { q: "Which data structure follows FIFO order?", options: ["Stack", "Queue", "Tree", "Graph"], answer: 1, explanation: "A queue removes items in the order they were inserted." },
-    { q: "In object-oriented programming, bundling data and methods is:", options: ["Iteration", "Encapsulation", "Compilation", "Recursion"], answer: 1, explanation: "Encapsulation combines data and the methods that operate on it." }
+    { q: "Which SQL command retrieves records from a table?", options: ["UPDATE","SELECT","DELETE","INSERT"], answer: 1, explanation: "SELECT retrieves data from database tables." },
+    { q: "Which normal form removes partial dependency on a composite key?", options: ["1NF","2NF","3NF","BCNF"], answer: 1, explanation: "Second normal form removes partial dependency of non-key attributes." },
+    { q: "Which data structure follows FIFO order?", options: ["Stack","Queue","Tree","Graph"], answer: 1, explanation: "A queue removes items in first-in, first-out order." },
+    { q: "Combining data and methods in one unit in OOP is:", options: ["Inheritance","Encapsulation","Recursion","Overloading"], answer: 1, explanation: "Encapsulation bundles data with the methods that operate on it." },
+    { q: "Which traversal of a binary search tree visits keys in ascending order?", options: ["Preorder","Postorder","Inorder","Level order"], answer: 2, explanation: "Inorder traversal visits left subtree, root, then right subtree." },
+    { q: "Which HTML element creates a hyperlink?", options: ["img","a","p","link"], answer: 1, explanation: "The anchor element creates hyperlinks using its href attribute." },
+    { q: "Which protocol automatically assigns IP configuration to hosts?", options: ["DNS","DHCP","SMTP","SSH"], answer: 1, explanation: "DHCP dynamically provides IP addresses and network settings." },
+    { q: "Which SQL clause filters grouped records after GROUP BY?", options: ["WHERE","ORDER BY","HAVING","DISTINCT"], answer: 2, explanation: "HAVING applies conditions to groups after aggregation." },
+    { q: "Binary search on a sorted array of 1024 elements requires at most about how many halvings?", options: ["5","10","32","512"], answer: 1, explanation: "Since 2¹⁰ = 1024, there are about 10 halving steps." }
   ]},
   { grade: 11, subject: "English", questions: [
     { q: "Choose the grammatically correct sentence:", options: ["She go to school.", "She goes to school.", "She going school.", "She gone to school."], answer: 1, explanation: "A third-person singular subject takes 'goes' in the simple present." },
