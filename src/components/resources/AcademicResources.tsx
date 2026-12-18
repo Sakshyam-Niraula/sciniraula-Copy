@@ -85,7 +85,8 @@ const RESOURCE_TYPES: { type: ResourceType; description: string; icon: React.Ele
   { type: 'Notes', description: 'Chapter-wise notes and revision guides', icon: BookOpen },
   { type: 'Model Set', description: 'Full-length model question papers', icon: ClipboardList },
   { type: 'Solutions', description: 'Worked answers and explanations', icon: BookMarked },
-  { type: 'Practice Test', description: 'Self-check quizzes and practice', icon: MonitorPlay },\n  { type: 'School Final', description: 'School-level terminal and final papers', icon: GraduationCap },
+  { type: 'Practice Test', description: 'Self-check quizzes and practice', icon: MonitorPlay },
+  { type: 'School Final', description: 'School-level terminal and final papers', icon: GraduationCap },
 ];
 
 export const AcademicResources: React.FC = () => {
