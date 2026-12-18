@@ -6,6 +6,9 @@ import { FunctionExplorerLab } from '../experiments/FunctionExplorerLab';
 import { AtomicStructureLab } from '../experiments/AtomicStructureLab';
 import { CellExplorerLab } from '../experiments/CellExplorerLab';
 import { ComputerScienceLab } from '../experiments/ComputerScienceLab';
+import { PendulumLab } from '../experiments/PendulumLab';
+import { TitrationLab } from '../experiments/TitrationLab';
+import { MicroscopyLab } from '../experiments/MicroscopyLab';
 import { AIAssistantDrawer } from './AIAssistantDrawer';
 import { ArrowLeft, Bookmark, CheckCircle, Sparkles, BookOpen, Target, Info, ShieldCheck } from 'lucide-react';
 
@@ -65,6 +68,12 @@ export const LaboratoryWorkspace: React.FC<LaboratoryWorkspaceProps> = ({
         );
       case 'computer-practice-studio':
         return <ComputerScienceLab />;
+      case 'physics-pendulum-practical':
+        return <PendulumLab onUpdateTelemetry={handleUpdateTelemetry} onOpenAssistant={() => setIsAssistantOpen(true)} />;
+      case 'chemistry-titration-practical':
+        return <TitrationLab onUpdateTelemetry={handleUpdateTelemetry} onOpenAssistant={() => setIsAssistantOpen(true)} />;
+      case 'biology-microscopy-practical':
+        return <MicroscopyLab onUpdateTelemetry={handleUpdateTelemetry} onOpenAssistant={() => setIsAssistantOpen(true)} />;
       case 'cell-explorer':
         return (
           <CellExplorerLab
