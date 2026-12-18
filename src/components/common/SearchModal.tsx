@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { EXPERIMENTS } from '../../data/laboratories';
-import { Search, X, Play, ArrowRight, Atom, Sigma, FlaskConical, Dna } from 'lucide-react';
+import { Search, X, Play, ArrowRight, Atom, Sigma, FlaskConical, Dna, Cpu, type LucideIcon } from 'lucide-react';
 import { SubjectId } from '../../types';
 
 interface SearchModalProps {
@@ -43,12 +43,14 @@ export const SearchModal: React.FC<SearchModalProps> = ({
     );
   });
 
-  const getIcon = (sub: SubjectId) => {
+  const getIcon = (sub: SubjectId): LucideIcon => {
     switch (sub) {
       case 'physics': return Atom;
       case 'mathematics': return Sigma;
       case 'chemistry': return FlaskConical;
       case 'biology': return Dna;
+      case 'computer-science': return Cpu;
+      default: return Atom;
     }
   };
 
