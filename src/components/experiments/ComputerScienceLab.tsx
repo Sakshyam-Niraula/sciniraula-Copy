@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Binary, Code2, Cpu, Database, Globe, Network, ShieldCheck, Table2 } from 'lucide-react';
 
-type LabTab = 'systems' | 'number' | 'logic' | 'programming' | 'web' | 'database' | 'network';
+type LabTab = 'systems' | 'number' | 'logic' | 'programming' | 'web' | 'database' | 'network' | 'security';
 type Gate = 'AND' | 'OR' | 'XOR' | 'NAND' | 'NOR' | 'NOT';
 type Base = 2 | 8 | 10 | 16;
 
@@ -12,14 +12,15 @@ const SAMPLE_STUDENTS = [
   { id: 4, name: 'Nisha', grade: 12, score: 88 },
 ];
 
-const TAB_ITEMS: { id: LabTab; label: string; icon: React.ElementType }[] = [
-  { id: 'systems', label: 'Computer systems', icon: Cpu },
-  { id: 'number', label: 'Number systems', icon: Binary },
-  { id: 'logic', label: 'Logic gates', icon: ShieldCheck },
-  { id: 'programming', label: 'Algorithms', icon: Code2 },
-  { id: 'web', label: 'Web design', icon: Globe },
-  { id: 'database', label: 'Database', icon: Database },
-  { id: 'network', label: 'Networking', icon: Network },
+const TAB_ITEMS: { id: LabTab; label: string; grade: string; icon: React.ElementType }[] = [
+  { id: 'systems', label: 'Computer systems', grade: 'Grade 11', icon: Cpu },
+  { id: 'number', label: 'Number systems', grade: 'Grade 11', icon: Binary },
+  { id: 'logic', label: 'Logic gates', grade: 'Grade 11', icon: ShieldCheck },
+  { id: 'programming', label: 'Programming', grade: 'Grades 11–12', icon: Code2 },
+  { id: 'web', label: 'Web technology', grade: 'Grades 11–12', icon: Globe },
+  { id: 'database', label: 'Database', grade: 'Grade 12', icon: Database },
+  { id: 'network', label: 'Networking', grade: 'Grade 12', icon: Network },
+  { id: 'security', label: 'Digital safety', grade: 'Grade 11', icon: ShieldCheck },
 ];
 
 export const ComputerScienceLab: React.FC = () => {
@@ -80,7 +81,7 @@ export const ComputerScienceLab: React.FC = () => {
             <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-300">Explore computer systems, number conversion, Boolean logic, algorithms, web development, databases and networking through guided interactive tasks.</p>
           </div>
           <div className="rounded-xl border border-slate-700 bg-slate-950/70 px-4 py-3 text-center">
-            <div className="text-2xl font-bold text-white">7</div>
+            <div className="text-2xl font-bold text-white">8</div>
             <div className="text-[10px] uppercase tracking-wider text-slate-400">Practice modules</div>
           </div>
         </div>
@@ -111,7 +112,11 @@ export const ComputerScienceLab: React.FC = () => {
           </div>)}
         </div>
         <div className="mt-5 rounded-xl border border-slate-800 bg-slate-950/70 p-4 text-sm text-slate-300">
-          **Quick check:** Which CPU component performs arithmetic and logical operations? <span className="font-semibold text-sky-300">The ALU (Arithmetic Logic Unit).</span>
+          <strong>Quick check:</strong> Which CPU component performs arithmetic and logical operations? <span className="font-semibold text-sky-300">The ALU (Arithmetic Logic Unit).</span>
+        </div>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          <div className="rounded-xl border border-slate-800 bg-slate-950 p-4"><div className="text-xs font-bold text-sky-300">Operating system tasks</div><p className="mt-2 text-xs leading-5 text-slate-400">Manage files and folders, memory, processes, devices, user accounts and system resources. Compare GUI-based systems with open-source operating systems such as Linux.</p></div>
+          <div className="rounded-xl border border-slate-800 bg-slate-950 p-4"><div className="text-xs font-bold text-sky-300">Application package practice</div><p className="mt-2 text-xs leading-5 text-slate-400">Use a word processor for a formatted report, a spreadsheet for formulas and charts, and presentation software to communicate findings.</p></div>
         </div>
       </section>}
 
@@ -204,6 +209,16 @@ export const ComputerScienceLab: React.FC = () => {
         <pre className="mt-4 overflow-x-auto rounded-xl border border-slate-800 bg-slate-950 p-4 text-xs text-emerald-300">{sqlText}</pre>
         {sqlView === 'average' ? <div className="mt-4 rounded-xl border border-slate-800 bg-slate-950 p-5"><div className="text-xs text-slate-400">AVG(score)</div><div className="mt-1 text-3xl font-bold text-cyan-300">{averageScore.toFixed(2)}</div></div> : <div className="mt-4 overflow-x-auto"><table className="w-full min-w-[320px] text-left text-sm"><thead className="text-xs text-slate-400"><tr><th className="p-2">ID</th><th className="p-2">Name</th><th className="p-2">Grade</th><th className="p-2">Score</th></tr></thead><tbody>{visibleStudents.map((student) => <tr key={student.id} className="border-t border-slate-800 text-slate-200"><td className="p-2">{student.id}</td><td className="p-2">{student.name}</td><td className="p-2">{student.grade}</td><td className="p-2">{student.score}</td></tr>)}</tbody></table></div>}
         <p className="mt-3 text-[11px] text-slate-500">Sample dataset only. No external or live database is connected.</p>
+      </section>}
+
+      {tab === 'security' && <section className="rounded-2xl border border-slate-800 bg-slate-900/70 p-5 sm:p-6">
+        <h3 className="text-lg font-bold text-white">Digital citizenship, multimedia and information security</h3>
+        <p className="mt-1 text-sm text-slate-400">Review the responsible use of digital tools and the core ideas of information protection.</p>
+        <div className="mt-5 grid gap-3 sm:grid-cols-2">
+          <div className="rounded-xl border border-slate-800 bg-slate-950 p-4"><div className="text-sm font-bold text-cyan-300">Multimedia components</div><ul className="mt-3 list-disc space-y-1 pl-5 text-xs leading-5 text-slate-300"><li>Text and graphics</li><li>Audio and video</li><li>Animation and interactive media</li></ul></div>
+          <div className="rounded-xl border border-slate-800 bg-slate-950 p-4"><div className="text-sm font-bold text-cyan-300">Security checklist</div><ul className="mt-3 list-disc space-y-1 pl-5 text-xs leading-5 text-slate-300"><li>Use unique, strong passwords and multi-factor authentication.</li><li>Keep software and devices updated.</li><li>Check links and attachments before opening.</li><li>Protect personal information and respect others’ privacy.</li><li>Credit creators and respect intellectual property.</li></ul></div>
+        </div>
+        <div className="mt-4 rounded-xl border border-slate-800 bg-slate-950 p-4 text-xs leading-5 text-slate-300"><span className="font-semibold text-cyan-300">Reflection:</span> Explain how a digital signature can help verify the authenticity and integrity of a digital document.</div>
       </section>}
 
       {tab === 'network' && <section className="rounded-2xl border border-slate-800 bg-slate-900/70 p-5 sm:p-6">
