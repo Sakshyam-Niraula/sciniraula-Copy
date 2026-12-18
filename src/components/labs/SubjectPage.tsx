@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { LABORATORIES, EXPERIMENTS } from '../../data/laboratories';
 import { SubjectId, UserProgress } from '../../types';
-import { ArrowLeft, Play, Bookmark, CheckCircle, Atom, Sigma, FlaskConical, Dna, Clock, Target, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, Play, Bookmark, CheckCircle, Atom, Sigma, FlaskConical, Dna, Cpu, Clock, Target, ShieldCheck } from 'lucide-react';
 
 interface SubjectPageProps {
   subjectId: SubjectId;
@@ -17,12 +17,14 @@ export const SubjectPage: React.FC<SubjectPageProps> = ({
   onToggleBookmark,
 }) => {
   const [filterDifficulty, setFilterDifficulty] = useState<string>('all');
+  const [filterGrade, setFilterGrade] = useState<'all' | '11' | '12'>('all');
 
   const lab = LABORATORIES.find((l) => l.id === subjectId) || LABORATORIES[0];
   const experiments = EXPERIMENTS.filter((e) => e.subjectId === subjectId);
 
   const filtered = experiments.filter((e) => {
     if (filterDifficulty !== 'all' && e.difficulty !== filterDifficulty) return false;
+    if (filterGrade !== 'all' && e.grade !== undefined && e.grade !== 'Both' && String(e.grade) !== filterGrade) return false;
     return true;
   });
 
@@ -32,6 +34,7 @@ export const SubjectPage: React.FC<SubjectPageProps> = ({
       case 'mathematics': return Sigma;
       case 'chemistry': return FlaskConical;
       case 'biology': return Dna;
+      case 'computer-science': return Cpu;
     }
   };
 
@@ -54,7 +57,7 @@ export const SubjectPage: React.FC<SubjectPageProps> = ({
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900/60 border border-slate-700/60 text-xs font-semibold text-white mb-3">
               <Icon className="w-4 h-4" style={{ color: lab.accentColor }} />
-              <span>Scientific Discipline Hub</span>
+              <span>NEB Grade 11 &amp; 12 Laboratory</span>
             </div>
             <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-2">
               {lab.name}
@@ -86,6 +89,10 @@ export const SubjectPage: React.FC<SubjectPageProps> = ({
         </h2>
 
         <div className="flex items-center gap-2">
+          <span className="text-xs text-slate-400">Grade:</span>
+          <select value={filterGrade} onChange={(e) => setFilterGrade(e.target.value as 'all' | '11' | '12')} className="px-3 py-1.5 bg-slate-900 border border-slate-800 rounded-lg text-xs text-white focus:outline-none focus:border-sky-500">
+            <option value="all">All Grades</option><option value="11">Grade 11</option><option value="12">Grade 12</option>
+          </select>
           <span className="text-xs text-slate-400">Difficulty:</span>
           <select
             value={filterDifficulty}
@@ -122,6 +129,7 @@ export const SubjectPage: React.FC<SubjectPageProps> = ({
                   }`}>
                     {exp.difficulty}
                   </span>
+                  {exp.grade && <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-sky-500/10 text-sky-300 border border-sky-500/20">{exp.grade === 'Both' ? 'Grades 11–12' : 'Grade ' + exp.grade}</span>}
                   <span className="text-xs font-mono text-slate-400 flex items-center gap-1">
                     <Clock className="w-3.5 h-3.5" />
                     ~{exp.estimatedMinutes} mins
@@ -136,6 +144,7 @@ export const SubjectPage: React.FC<SubjectPageProps> = ({
 
                 <h3 className="text-xl font-bold text-white">{exp.title}</h3>
                 <p className="text-xs text-slate-300 leading-relaxed">{exp.description}</p>
+                {exp.curriculumUnit && <p className="text-[10px] font-semibold uppercase tracking-wider text-cyan-400">NEB area: {exp.curriculumUnit}</p>}
 
                 {/* Learning Objectives */}
                 <div className="space-y-1 pt-1">
