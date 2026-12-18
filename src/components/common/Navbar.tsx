@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { BrandLogo } from './BrandLogo';
-import { Bookmark, Search, Compass, FlaskConical, Atom, Sigma, Dna, Menu, X, Sparkles } from 'lucide-react';
+import { Bookmark, Search, Compass, FlaskConical, Atom, Sigma, Dna, Menu, X, Sparkles, Library } from 'lucide-react';
 import { SubjectId } from '../../types';
 
 interface NavbarProps {
@@ -57,7 +57,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             Dashboard
           </button>
 
-          {/* Subjects */}
+          <button onClick={() => handleNav('resources')} className={'px-3 py-1.5 rounded-lg text-sm font-medium transition-colors flex items-center gap-1.5 ' + (currentView === 'resources' ? 'bg-sky-500/15 text-sky-300 border border-sky-500/30' : 'text-slate-300 hover:text-white hover:bg-slate-800/50')}><Library className="w-4 h-4 text-cyan-400" />Resources</button>\n\n          {/* Subjects */}
           {subjects.map((sub) => {
             const Icon = sub.icon;
             const isActive = currentView === `subject-${sub.id}`;

@@ -1,6 +1,6 @@
 import React from 'react';
 import { BrandLogo } from './BrandLogo';
-import { Atom, Sigma, FlaskConical, Dna, ShieldCheck, Cpu } from 'lucide-react';
+import { Atom, Sigma, FlaskConical, Dna, ShieldCheck, Cpu, Library } from 'lucide-react';
 import { SubjectId } from '../../types';
 
 interface FooterProps {
@@ -69,7 +69,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             </ul>
           </div>
 
-          {/* Active Experiments */}
+          <div><h4 className="text-white font-semibold text-sm uppercase tracking-wider mb-3">Academic Centre</h4><ul className="space-y-2"><li><button onClick={() => onNavigate('resources')} className="hover:text-sky-300 transition-colors flex items-center gap-2"><Library className="w-3.5 h-3.5 text-cyan-400" />NEB Resources (Grades 11–12)</button></li><li className="text-slate-500">PYQs • Notes • Model Sets</li></ul></div>\n\n          {/* Active Experiments */}
           <div>
             <h4 className="text-white font-semibold text-sm uppercase tracking-wider mb-3">
               Core Experiments
