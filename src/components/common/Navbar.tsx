@@ -57,7 +57,9 @@ export const Navbar: React.FC<NavbarProps> = ({
             Dashboard
           </button>
 
-          <button onClick={() => handleNav('resources')} className={'px-3 py-1.5 rounded-lg text-sm font-medium transition-colors flex items-center gap-1.5 ' + (currentView === 'resources' ? 'bg-sky-500/15 text-sky-300 border border-sky-500/30' : 'text-slate-300 hover:text-white hover:bg-slate-800/50')}><Library className="w-4 h-4 text-cyan-400" />Resources</button>\n\n          {/* Subjects */}
+          <button onClick={() => handleNav('resources')} className={'px-3 py-1.5 rounded-lg text-sm font-medium transition-colors flex items-center gap-1.5 ' + (currentView === 'resources' ? 'bg-sky-500/15 text-sky-300 border border-sky-500/30' : 'text-slate-300 hover:text-white hover:bg-slate-800/50')}><Library className="w-4 h-4 text-cyan-400" />Resources</button>
+
+          {/* Subjects */}
           {subjects.map((sub) => {
             const Icon = sub.icon;
             const isActive = currentView === `subject-${sub.id}`;
@@ -129,6 +131,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       {/* Mobile Menu Dropdown */}
       {mobileMenuOpen && (
         <div className="md:hidden px-4 pt-2 pb-4 space-y-1 bg-[#0b1120] border-b border-sky-500/15">
+          <button onClick={() => handleNav('resources')} className="w-full text-left px-3 py-2 rounded-md text-sm font-medium text-slate-200 hover:bg-slate-800 flex items-center gap-2"><Library className="w-4 h-4 text-cyan-400" />NEB Academic Resources</button>
           <button
             onClick={() => handleNav('dashboard')}
             className="w-full text-left px-3 py-2 rounded-md text-sm font-medium text-slate-200 hover:bg-slate-800 flex items-center gap-2"
