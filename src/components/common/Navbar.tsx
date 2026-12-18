@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { BrandLogo } from './BrandLogo';
-import { Bookmark, Search, Compass, FlaskConical, Atom, Sigma, Dna, Menu, X, Sparkles, Library } from 'lucide-react';
+import { Bookmark, Search, Compass, FlaskConical, Atom, Sigma, Dna, Cpu, Menu, X, Sparkles, Library } from 'lucide-react';
 import { SubjectId } from '../../types';
 
 interface NavbarProps {
@@ -25,6 +25,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     { id: 'mathematics', name: 'Mathematics', icon: Sigma, color: 'text-violet-400' },
     { id: 'chemistry', name: 'Chemistry', icon: FlaskConical, color: 'text-cyan-400' },
     { id: 'biology', name: 'Biology', icon: Dna, color: 'text-emerald-400' },
+    { id: 'computer-science', name: 'Computer Science', icon: Cpu, color: 'text-cyan-300' },
   ];
 
   const handleNav = (view: string, param?: any) => {
