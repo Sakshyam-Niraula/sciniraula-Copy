@@ -95,7 +95,9 @@ export const AcademicResources: React.FC = () => {
   const [subject, setSubject] = useState('all');
   const [type, setType] = useState('all');
   const [query, setQuery] = useState('');
-  const [selectedResource, setSelectedResource] = useState<AcademicResource | null>(null);\n  const [quizAnswers, setQuizAnswers] = useState<Record<number, number>>({});\n  const [quizSubmitted, setQuizSubmitted] = useState(false);
+  const [selectedResource, setSelectedResource] = useState<AcademicResource | null>(null);
+  const [quizAnswers, setQuizAnswers] = useState<Record<number, number>>({});
+  const [quizSubmitted, setQuizSubmitted] = useState(false);
   const [selectedMcqSubject, setSelectedMcqSubject] = useState('');
   const availableSubjects = useMemo(() => stream === 'all' ? Array.from(new Set(Object.values(SUBJECTS).flat())).sort() : (SUBJECTS[stream as Stream] || []), [stream]);
   const filtered = useMemo(() => ALL_RESOURCES.filter((r) => {
