@@ -190,14 +190,14 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
         </div>
       </section>
 
-      {/* 2. THE 4 SUBJECT LABORATORIES PREVIEW */}
+      {/* 2. THE 5 SUBJECT LABORATORIES PREVIEW */}
       <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-14">
           <div className="text-xs font-bold uppercase tracking-wider text-sky-400 mb-2">
             Multidisciplinary Virtual Campus
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white mb-4">
-            Four Dedicated Subject Laboratories
+            Five Dedicated Subject Laboratories
           </h2>
           <p className="text-slate-300 text-sm sm:text-base">
             Each laboratory features tailored scientific instruments, dynamic mathematical solvers, and contextual Socratic AI guidance.
