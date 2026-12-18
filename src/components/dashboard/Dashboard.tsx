@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { LABORATORIES, EXPERIMENTS } from '../../data/laboratories';
 import { Experiment, SubjectId, UserProgress } from '../../types';
-import { Search, Bookmark, CheckCircle, Clock, ArrowRight, Play, Atom, Sigma, FlaskConical, Dna, Sparkles, Filter, X } from 'lucide-react';
+import { Search, Bookmark, CheckCircle, Clock, ArrowRight, Play, Atom, Sigma, FlaskConical, Dna, Cpu, Sparkles, Filter, X } from 'lucide-react';
 
 interface DashboardProps {
   onNavigate: (view: string, subParam?: any) => void;
@@ -57,6 +57,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
       case 'mathematics': return Sigma;
       case 'chemistry': return FlaskConical;
       case 'biology': return Dna;
+      case 'computer-science': return Cpu;
     }
   };
 
@@ -104,7 +105,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
       </div>
 
       {/* 2. SUBJECT LABORATORIES SELECTOR STRIP */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mb-8">
         {LABORATORIES.map((lab) => {
           const Icon = getSubjectIcon(lab.id);
           const isSelected = selectedSubject === lab.id;
