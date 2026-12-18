@@ -144,6 +144,7 @@ export const ComputerScienceLab: React.FC = () => {
         </div>}
       </section>}
 
+      {tab === 'number' && (
         <div className="mt-5 rounded-xl border border-slate-800 bg-slate-950 p-4">
           <h4 className="text-sm font-bold text-white">Binary addition and complements</h4>
           <p className="mt-1 text-xs text-slate-400">Try binary addition and inspect the one’s and two’s complement of the first value.</p>
@@ -157,6 +158,7 @@ export const ComputerScienceLab: React.FC = () => {
             <div className="rounded-lg bg-slate-900 p-3"><span className="text-slate-400">Two’s complement of A</span><div className="mt-1 font-mono font-bold text-cyan-300">{((2 ** binaryA.length) - Number.parseInt(binaryA, 2)) % (2 ** binaryA.length)).toString(2).padStart(binaryA.length, '0')}</div></div>
           </div> : <p className="mt-2 text-xs text-amber-300">Use only 0 and 1 in the binary inputs.</p>}
         </div>
+      )}
       {tab === 'logic' && <section className="rounded-2xl border border-slate-800 bg-slate-900/70 p-5 sm:p-6">
         <h3 className="text-lg font-bold text-white">Boolean logic gate simulator</h3>
         <p className="mt-1 text-sm text-slate-400">Change the inputs and observe the output of common logic gates.</p>
@@ -201,10 +203,12 @@ export const ComputerScienceLab: React.FC = () => {
         </div>
       </section>}
 
+      {tab === 'programming' && (
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           <div className="rounded-xl border border-slate-800 bg-slate-950 p-4"><div className="text-xs font-bold text-cyan-300">Grade 12 • Object-oriented programming</div><p className="mt-2 text-xs leading-5 text-slate-400">Review classes, objects, attributes, methods, encapsulation and the difference between procedural and object-oriented approaches.</p></div>
           <div className="rounded-xl border border-slate-800 bg-slate-950 p-4"><div className="text-xs font-bold text-cyan-300">Grade 12 • Software development process</div><p className="mt-2 text-xs leading-5 text-slate-400">Plan a small project through requirements, design, implementation, testing, documentation and maintenance.</p></div>
         </div>
+      )}
       {tab === 'web' && <section className="rounded-2xl border border-slate-800 bg-slate-900/70 p-5 sm:p-6">
         <h3 className="text-lg font-bold text-white">HTML and CSS mini studio</h3>
         <p className="mt-1 text-sm text-slate-400">Edit the markup and styles, then inspect the isolated preview. JavaScript is disabled in the preview.</p>
@@ -218,11 +222,13 @@ export const ComputerScienceLab: React.FC = () => {
         </div>
       </section>}
 
+      {tab === 'web' && (
         <div className="mt-4 rounded-xl border border-slate-800 bg-slate-950 p-4">
           <div className="text-xs font-bold text-cyan-300">Grade 12 extension • JavaScript and PHP</div>
           <p className="mt-2 text-xs leading-5 text-slate-400">The NEB course extends web technology into client-side JavaScript, form handling and server-side PHP/database concepts. This preview intentionally runs HTML and CSS only.</p>
           <pre className="mt-3 overflow-x-auto text-xs leading-5 text-emerald-300"><code>{'// JavaScript reference example\nconst message = "Welcome to SciNiraula";\nconsole.log(message);'}</code></pre>
         </div>
+      )}
       {tab === 'database' && <section className="rounded-2xl border border-slate-800 bg-slate-900/70 p-5 sm:p-6">
         <h3 className="text-lg font-bold text-white">SQL query practice</h3>
         <p className="mt-1 text-sm text-slate-400">Run one of the prepared read-only queries against a small sample table.</p>
