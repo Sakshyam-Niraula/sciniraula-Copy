@@ -19,7 +19,7 @@ export const PracticalReport: React.FC<Props> = ({ experimentTitle, parameters, 
   ], [parameters, measurements]);
   const reset = () => { setAim(''); setObservation(''); setConclusion(''); setReflection(''); };
   return (
-    <section className="mt-6 rounded-2xl border border-violet-500/20 bg-slate-900/80 p-5 sm:p-6 print:rounded-none print:border-0 print:bg-white print:text-black">
+    <section className="print-report mt-6 rounded-2xl border border-violet-500/20 bg-slate-900/80 p-5 sm:p-6 print:rounded-none print:border-0 print:bg-white print:text-black">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2"><ClipboardList className="h-5 w-5 text-violet-300 print:hidden"/><div><p className="text-xs font-bold uppercase tracking-wider text-violet-300 print:text-violet-700">Practical record</p><h2 className="mt-1 text-xl font-bold text-white print:text-black">Experiment report</h2></div></div>
         <div className="flex gap-2 print:hidden">
