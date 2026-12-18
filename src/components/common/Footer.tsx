@@ -11,7 +11,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   return (
     <footer className="w-full bg-[#05080f] border-t border-sky-500/10 text-slate-400 text-xs">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 mb-10">
           {/* Brand info */}
           <div className="md:col-span-1 space-y-3">
             <BrandLogo size="md" showTagline={true} />
@@ -69,7 +69,9 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             </ul>
           </div>
 
-          <div><h4 className="text-white font-semibold text-sm uppercase tracking-wider mb-3">Academic Centre</h4><ul className="space-y-2"><li><button onClick={() => onNavigate('resources')} className="hover:text-sky-300 transition-colors flex items-center gap-2"><Library className="w-3.5 h-3.5 text-cyan-400" />NEB Resources (Grades 11–12)</button></li><li className="text-slate-500">PYQs • Notes • Model Sets</li></ul></div>\n\n          {/* Active Experiments */}
+          <div><h4 className="text-white font-semibold text-sm uppercase tracking-wider mb-3">Academic Centre</h4><ul className="space-y-2"><li><button onClick={() => onNavigate('resources')} className="hover:text-sky-300 transition-colors flex items-center gap-2"><Library className="w-3.5 h-3.5 text-cyan-400" />NEB Resources (Grades 11–12)</button></li><li className="text-slate-500">PYQs • Notes • Model Sets</li></ul></div>
+
+          {/* Active Experiments */}
           <div>
             <h4 className="text-white font-semibold text-sm uppercase tracking-wider mb-3">
               Core Experiments
