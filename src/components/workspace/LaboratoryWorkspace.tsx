@@ -10,6 +10,7 @@ import { PendulumLab } from '../experiments/PendulumLab';
 import { TitrationLab } from '../experiments/TitrationLab';
 import { MicroscopyLab } from '../experiments/MicroscopyLab';
 import { AIAssistantDrawer } from './AIAssistantDrawer';
+import { PracticalReport } from './PracticalReport';
 import { ArrowLeft, Bookmark, CheckCircle, Sparkles, BookOpen, Target, Info, ShieldCheck } from 'lucide-react';
 
 interface LaboratoryWorkspaceProps {
@@ -227,6 +228,12 @@ export const LaboratoryWorkspace: React.FC<LaboratoryWorkspaceProps> = ({
       <div className="w-full">
         {renderActiveLab()}
       </div>
+
+      <PracticalReport
+        experimentTitle={experiment.title}
+        parameters={currentParameters}
+        measurements={currentMeasurements}
+      />
 
       {/* 4. CONTEXTUAL AI LABORATORY ASSISTANT SIDE DRAWER */}
       <AIAssistantDrawer
