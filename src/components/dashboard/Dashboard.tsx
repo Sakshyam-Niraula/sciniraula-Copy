@@ -303,9 +303,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                       <span>Enter Workspace</span>
                     </button>
                   ) : (
-                    <span className="px-3 py-1 rounded text-[11px] font-mono bg-slate-800/80 text-slate-400 border border-slate-700">
-                      Phase 5 Expansion
-                    </span>
+                    <button onClick={() => onNavigate("experiment", exp.id)} className="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-sky-500 hover:bg-sky-400 text-slate-950 transition-colors flex items-center gap-1.5"><Play className="w-3 h-3 fill-current"/><span>Enter Workspace</span></button>
                   )}
                 </div>
               </div>
