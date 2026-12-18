@@ -10,8 +10,8 @@ export const LABORATORIES: Laboratory[] = [
     accentColor: '#0ea5e9',
     badgeColor: 'bg-sky-500/20 text-sky-400 border-sky-500/30',
     gradient: 'from-sky-500/20 via-blue-900/30 to-slate-900',
-    activeCount: 2,
-    upcomingCount: 4,
+    activeCount: 6,
+    upcomingCount: 0,
   },
   {
     id: 'mathematics',
@@ -22,8 +22,8 @@ export const LABORATORIES: Laboratory[] = [
     accentColor: '#8b5cf6',
     badgeColor: 'bg-violet-500/20 text-violet-400 border-violet-500/30',
     gradient: 'from-violet-500/20 via-indigo-900/30 to-slate-900',
-    activeCount: 1,
-    upcomingCount: 4,
+    activeCount: 5,
+    upcomingCount: 0,
   },
   {
     id: 'chemistry',
@@ -34,8 +34,8 @@ export const LABORATORIES: Laboratory[] = [
     accentColor: '#06b6d4',
     badgeColor: 'bg-cyan-500/20 text-cyan-400 border-cyan-500/30',
     gradient: 'from-cyan-500/20 via-teal-900/30 to-slate-900',
-    activeCount: 2,
-    upcomingCount: 3,
+    activeCount: 5,
+    upcomingCount: 0,
   },
   {
     id: 'biology',
@@ -46,8 +46,8 @@ export const LABORATORIES: Laboratory[] = [
     accentColor: '#10b981',
     badgeColor: 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30',
     gradient: 'from-emerald-500/20 via-emerald-900/30 to-slate-900',
-    activeCount: 2,
-    upcomingCount: 6,
+    activeCount: 8,
+    upcomingCount: 0,
   },
   {
     id: 'computer-science',
@@ -128,7 +128,7 @@ export const EXPERIMENTS: Experiment[] = [
     ],
     tags: ['Oscillations', 'Energy Conservation', 'Harmonics'],
     featured: false,
-    status: 'upcoming',
+    status: 'active',
     estimatedMinutes: 20,
   },
   {
@@ -147,7 +147,7 @@ export const EXPERIMENTS: Experiment[] = [
     ],
     tags: ['Wave Optics', 'Diffraction', 'Superposition'],
     featured: false,
-    status: 'upcoming',
+    status: 'active',
     estimatedMinutes: 20,
   },
 
@@ -209,7 +209,7 @@ export const EXPERIMENTS: Experiment[] = [
     ],
     tags: ['Calculus', 'Integration', 'Riemann Sums'],
     featured: false,
-    status: 'upcoming',
+    status: 'active',
     estimatedMinutes: 25,
   },
 
@@ -271,7 +271,7 @@ export const EXPERIMENTS: Experiment[] = [
     ],
     tags: ['Bonding', 'Molecules', 'VSEPR', 'Electronegativity'],
     featured: false,
-    status: 'upcoming',
+    status: 'active',
     estimatedMinutes: 20,
   },
 
@@ -328,7 +328,7 @@ export const EXPERIMENTS: Experiment[] = [
     ],
     tags: ['Genetics', 'DNA', 'RNA', 'Molecular Biology'],
     featured: false,
-    status: 'upcoming',
+    status: 'active',
     estimatedMinutes: 25,
   }
 
@@ -365,7 +365,7 @@ export const EXPERIMENTS: Experiment[] = [
     equations: [{ name: 'Ohm’s Law', formula: 'V = IR', explanation: 'For an ohmic conductor under constant physical conditions, voltage is proportional to current.' }],
     tags: ['Electricity', 'Circuits', 'Graphing'],
     featured: false,
-    status: 'upcoming',
+    status: 'active',
     estimatedMinutes: 25,
   },
   {
@@ -382,7 +382,7 @@ export const EXPERIMENTS: Experiment[] = [
     equations: [{ name: 'Lens Formula', formula: '1/f = 1/v - 1/u', explanation: 'The thin-lens relation connects focal length with object and image distances using the adopted sign convention.' }],
     tags: ['Optics', 'Lenses', 'Ray Diagrams'],
     featured: false,
-    status: 'upcoming',
+    status: 'active',
     estimatedMinutes: 25,
   },
   {
@@ -416,7 +416,7 @@ export const EXPERIMENTS: Experiment[] = [
     equations: [{ name: 'Cell Potential', formula: 'E°cell = E°cathode - E°anode', explanation: 'The standard cell potential is the cathode reduction potential minus the anode reduction potential.' }],
     tags: ['Redox', 'Electrochemistry', 'Cells'],
     featured: false,
-    status: 'upcoming',
+    status: 'active',
     estimatedMinutes: 25,
   },
   {
@@ -433,7 +433,7 @@ export const EXPERIMENTS: Experiment[] = [
     equations: [{ name: 'Average Rate', formula: 'Rate = -\\Delta[Reactant]/\\Delta t', explanation: 'Average disappearance rate is the decrease in reactant concentration divided by elapsed time.' }],
     tags: ['Kinetics', 'Collision Theory', 'Data Analysis'],
     featured: false,
-    status: 'upcoming',
+    status: 'active',
     estimatedMinutes: 20,
   },
   {
@@ -467,7 +467,7 @@ export const EXPERIMENTS: Experiment[] = [
     equations: [{ name: 'Percentage Frequency', formula: 'Frequency = (Quadrats containing species / Total quadrats) × 100', explanation: 'Frequency estimates how widely a species is distributed across sampled quadrats.' }],
     tags: ['Ecology', 'Sampling', 'Biodiversity'],
     featured: false,
-    status: 'upcoming',
+    status: 'active',
     estimatedMinutes: 20,
   },
   {
@@ -484,7 +484,7 @@ export const EXPERIMENTS: Experiment[] = [
     equations: [],
     tags: ['Genetics', 'Inheritance', 'Probability'],
     featured: false,
-    status: 'upcoming',
+    status: 'active',
     estimatedMinutes: 20,
   },
   {
@@ -501,7 +501,7 @@ export const EXPERIMENTS: Experiment[] = [
     equations: [{ name: 'Arithmetic Mean', formula: 'x̄ = Σx/n', explanation: 'The mean is the sum of observations divided by the number of observations.' }],
     tags: ['Statistics', 'Data', 'Visualisation'],
     featured: false,
-    status: 'upcoming',
+    status: 'active',
     estimatedMinutes: 20,
   },
   {
@@ -518,7 +518,7 @@ export const EXPERIMENTS: Experiment[] = [
     equations: [{ name: 'Classical Probability', formula: 'P(A) = n(A)/n(S)', explanation: 'For equally likely outcomes, probability is favourable outcomes divided by total outcomes.' }],
     tags: ['Probability', 'Sample Space', 'Statistics'],
     featured: false,
-    status: 'upcoming',
+    status: 'active',
     estimatedMinutes: 20,
   },
   {
@@ -535,7 +535,7 @@ export const EXPERIMENTS: Experiment[] = [
     equations: [{ name: 'Derivative Definition', formula: "f'(x) = lim[h→0] (f(x+h)-f(x))/h", explanation: 'The derivative is the limiting rate of change of a function.' }],
     tags: ['Calculus', 'Derivatives', 'Integration'],
     featured: false,
-    status: 'upcoming',
+    status: 'active',
     estimatedMinutes: 25,
   },
   {
@@ -570,7 +570,7 @@ export const EXPERIMENTS: Experiment[] = [
     equations: [],
     tags: ['Osmosis', 'Plant Physiology', 'Observation'],
     featured: false,
-    status: 'upcoming',
+    status: 'active',
     estimatedMinutes: 20,
   },
   {
@@ -587,7 +587,7 @@ export const EXPERIMENTS: Experiment[] = [
     equations: [],
     tags: ['Mitosis', 'Microscopy', 'Cell Division'],
     featured: false,
-    status: 'upcoming',
+    status: 'active',
     estimatedMinutes: 25,
   },
   {
@@ -604,7 +604,7 @@ export const EXPERIMENTS: Experiment[] = [
     equations: [],
     tags: ['Plant Anatomy', 'Tissues', 'Microscopy'],
     featured: false,
-    status: 'upcoming',
+    status: 'active',
     estimatedMinutes: 25,
   },
 ];
