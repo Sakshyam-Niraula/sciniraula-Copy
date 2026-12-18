@@ -10,8 +10,8 @@ export const LABORATORIES: Laboratory[] = [
     accentColor: '#0ea5e9',
     badgeColor: 'bg-sky-500/20 text-sky-400 border-sky-500/30',
     gradient: 'from-sky-500/20 via-blue-900/30 to-slate-900',
-    activeCount: 1,
-    upcomingCount: 5,
+    activeCount: 2,
+    upcomingCount: 4,
   },
   {
     id: 'mathematics',
@@ -22,8 +22,8 @@ export const LABORATORIES: Laboratory[] = [
     accentColor: '#8b5cf6',
     badgeColor: 'bg-violet-500/20 text-violet-400 border-violet-500/30',
     gradient: 'from-violet-500/20 via-indigo-900/30 to-slate-900',
-    activeCount: 1,
-    upcomingCount: 4,
+    activeCount: 2,
+    upcomingCount: 3,
   },
   {
     id: 'chemistry',
@@ -46,8 +46,8 @@ export const LABORATORIES: Laboratory[] = [
     accentColor: '#10b981',
     badgeColor: 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30',
     gradient: 'from-emerald-500/20 via-emerald-900/30 to-slate-900',
-    activeCount: 1,
-    upcomingCount: 7,
+    activeCount: 2,
+    upcomingCount: 6,
   },
   {
     id: 'computer-science',
@@ -348,7 +348,7 @@ export const EXPERIMENTS: Experiment[] = [
     equations: [{ name: 'Time Period', formula: 'T = 2\\pi\\sqrt{l/g}', explanation: 'The period depends on pendulum length and gravitational acceleration for small oscillations.' }],
     tags: ['Mechanics', 'Oscillations', 'Measurement'],
     featured: false,
-    status: 'upcoming',
+    status: 'active',
     estimatedMinutes: 25,
   },
   {
@@ -399,7 +399,7 @@ export const EXPERIMENTS: Experiment[] = [
     equations: [{ name: 'Amount of Substance', formula: 'n = cV', explanation: 'Moles equal concentration multiplied by volume in litres.' }],
     tags: ['Volumetric Analysis', 'Acids and Bases', 'Stoichiometry'],
     featured: false,
-    status: 'upcoming',
+    status: 'active',
     estimatedMinutes: 30,
   },
   {
@@ -450,7 +450,7 @@ export const EXPERIMENTS: Experiment[] = [
     equations: [],
     tags: ['Microscopy', 'Plant Cells', 'Tissues'],
     featured: false,
-    status: 'upcoming',
+    status: 'active',
     estimatedMinutes: 25,
   },
   {
