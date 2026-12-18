@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Binary, Code2, Cpu, Database, Globe, Network, ShieldCheck } from 'lucide-react';
 
 type LabTab = 'systems' | 'number' | 'logic' | 'programming' | 'web' | 'database' | 'network' | 'security';
-type Gate = 'AND' | 'OR' | 'XOR' | 'NAND' | 'NOR' | 'NOT';
+type Gate = 'AND' | 'OR' | 'XOR' | 'XNOR' | 'NAND' | 'NOR' | 'NOT';
 type Base = 2 | 8 | 10 | 16;
 
 const SAMPLE_STUDENTS = [
@@ -27,6 +27,8 @@ export const ComputerScienceLab: React.FC = () => {
   const [tab, setTab] = useState<LabTab>('number');
   const [base, setBase] = useState<Base>(10);
   const [numberInput, setNumberInput] = useState('42');
+  const [binaryA, setBinaryA] = useState('1010');
+  const [binaryB, setBinaryB] = useState('0011');
   const [gate, setGate] = useState<Gate>('AND');
   const [inputA, setInputA] = useState(false);
   const [inputB, setInputB] = useState(true);
@@ -53,6 +55,7 @@ export const ComputerScienceLab: React.FC = () => {
     if (gate === 'AND') return inputA && inputB;
     if (gate === 'OR') return inputA || inputB;
     if (gate === 'XOR') return inputA !== inputB;
+    if (gate === 'XNOR') return inputA === inputB;
     if (gate === 'NAND') return !(inputA && inputB);
     return !(inputA || inputB);
   })();
@@ -141,13 +144,26 @@ export const ComputerScienceLab: React.FC = () => {
         </div>}
       </section>}
 
+        <div className="mt-5 rounded-xl border border-slate-800 bg-slate-950 p-4">
+          <h4 className="text-sm font-bold text-white">Binary addition and complements</h4>
+          <p className="mt-1 text-xs text-slate-400">Try binary addition and inspect the one’s and two’s complement of the first value.</p>
+          <div className="mt-3 grid gap-3 sm:grid-cols-2">
+            <label className="text-xs text-slate-300">Binary A<input value={binaryA} onChange={(event) => setBinaryA(event.target.value)} className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900 p-2 font-mono text-white" /></label>
+            <label className="text-xs text-slate-300">Binary B<input value={binaryB} onChange={(event) => setBinaryB(event.target.value)} className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900 p-2 font-mono text-white" /></label>
+          </div>
+          {/^[01]+$/.test(binaryA) && /^[01]+$/.test(binaryB) ? <div className="mt-3 grid gap-2 text-xs sm:grid-cols-3">
+            <div className="rounded-lg bg-slate-900 p-3"><span className="text-slate-400">A + B</span><div className="mt-1 font-mono font-bold text-cyan-300">{(Number.parseInt(binaryA, 2) + Number.parseInt(binaryB, 2)).toString(2)}</div></div>
+            <div className="rounded-lg bg-slate-900 p-3"><span className="text-slate-400">One’s complement of A</span><div className="mt-1 font-mono font-bold text-cyan-300">{binaryA.replace(/[01]/g, (bit) => bit === '0' ? '1' : '0')}</div></div>
+            <div className="rounded-lg bg-slate-900 p-3"><span className="text-slate-400">Two’s complement of A</span><div className="mt-1 font-mono font-bold text-cyan-300">{((2 ** binaryA.length) - Number.parseInt(binaryA, 2)) % (2 ** binaryA.length)).toString(2).padStart(binaryA.length, '0')}</div></div>
+          </div> : <p className="mt-2 text-xs text-amber-300">Use only 0 and 1 in the binary inputs.</p>}
+        </div>
       {tab === 'logic' && <section className="rounded-2xl border border-slate-800 bg-slate-900/70 p-5 sm:p-6">
         <h3 className="text-lg font-bold text-white">Boolean logic gate simulator</h3>
         <p className="mt-1 text-sm text-slate-400">Change the inputs and observe the output of common logic gates.</p>
         <div className="mt-5 grid gap-4 sm:grid-cols-3">
           <label className="text-xs font-semibold text-slate-300">Gate
             <select value={gate} onChange={(event) => setGate(event.target.value as Gate)} className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-3 text-white">
-              {(['AND','OR','XOR','NAND','NOR','NOT'] as Gate[]).map((value) => <option key={value}>{value}</option>)}
+              {(['AND','OR','XOR','XNOR','NAND','NOR','NOT'] as Gate[]).map((value) => <option key={value}>{value}</option>)}
             </select>
           </label>
           <button onClick={() => setInputA((value) => !value)} className="rounded-xl border border-slate-700 bg-slate-950 p-4 text-left">
@@ -163,7 +179,7 @@ export const ComputerScienceLab: React.FC = () => {
         </div>
         <div className="mt-5 overflow-x-auto">
           <table className="w-full min-w-[300px] text-left text-sm"><thead className="text-xs text-slate-400"><tr><th className="p-2">A</th><th className="p-2">B</th><th className="p-2">{gate}</th></tr></thead><tbody>{[false,true].flatMap((a) => (gate === 'NOT' ? [null] : [false,true]).map((b) => {
-            const result = gate === 'NOT' ? !a : gate === 'AND' ? a && Boolean(b) : gate === 'OR' ? a || Boolean(b) : gate === 'XOR' ? a !== Boolean(b) : gate === 'NAND' ? !(a && Boolean(b)) : !(a || Boolean(b));
+            const result = gate === 'NOT' ? !a : gate === 'AND' ? a && Boolean(b) : gate === 'OR' ? a || Boolean(b) : gate === 'XOR' ? a !== Boolean(b) : gate === 'XNOR' ? a === Boolean(b) : gate === 'NAND' ? !(a && Boolean(b)) : gate === 'NOR' ? !(a || Boolean(b)) : !a;
             return <tr key={String(a)+String(b)} className="border-t border-slate-800 text-white"><td className="p-2">{Number(a)}</td><td className="p-2">{b === null ? '—' : Number(b)}</td><td className="p-2 font-bold text-cyan-300">{Number(result)}</td></tr>;
           }))}</tbody></table>
         </div>
@@ -185,6 +201,10 @@ export const ComputerScienceLab: React.FC = () => {
         </div>
       </section>}
 
+        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          <div className="rounded-xl border border-slate-800 bg-slate-950 p-4"><div className="text-xs font-bold text-cyan-300">Grade 12 • Object-oriented programming</div><p className="mt-2 text-xs leading-5 text-slate-400">Review classes, objects, attributes, methods, encapsulation and the difference between procedural and object-oriented approaches.</p></div>
+          <div className="rounded-xl border border-slate-800 bg-slate-950 p-4"><div className="text-xs font-bold text-cyan-300">Grade 12 • Software development process</div><p className="mt-2 text-xs leading-5 text-slate-400">Plan a small project through requirements, design, implementation, testing, documentation and maintenance.</p></div>
+        </div>
       {tab === 'web' && <section className="rounded-2xl border border-slate-800 bg-slate-900/70 p-5 sm:p-6">
         <h3 className="text-lg font-bold text-white">HTML and CSS mini studio</h3>
         <p className="mt-1 text-sm text-slate-400">Edit the markup and styles, then inspect the isolated preview. JavaScript is disabled in the preview.</p>
@@ -198,6 +218,11 @@ export const ComputerScienceLab: React.FC = () => {
         </div>
       </section>}
 
+        <div className="mt-4 rounded-xl border border-slate-800 bg-slate-950 p-4">
+          <div className="text-xs font-bold text-cyan-300">Grade 12 extension • JavaScript and PHP</div>
+          <p className="mt-2 text-xs leading-5 text-slate-400">The NEB course extends web technology into client-side JavaScript, form handling and server-side PHP/database concepts. This preview intentionally runs HTML and CSS only.</p>
+          <pre className="mt-3 overflow-x-auto text-xs leading-5 text-emerald-300"><code>{'// JavaScript reference example\nconst message = "Welcome to SciNiraula";\nconsole.log(message);'}</code></pre>
+        </div>
       {tab === 'database' && <section className="rounded-2xl border border-slate-800 bg-slate-900/70 p-5 sm:p-6">
         <h3 className="text-lg font-bold text-white">SQL query practice</h3>
         <p className="mt-1 text-sm text-slate-400">Run one of the prepared read-only queries against a small sample table.</p>
@@ -232,7 +257,11 @@ export const ComputerScienceLab: React.FC = () => {
           </div>
         </div>
         <div className="mt-4 rounded-xl border border-slate-800 bg-slate-950 p-4 text-sm text-slate-300"><span className="font-semibold text-cyan-300">Remember:</span> In a star topology, a single device or cable failure usually affects that node, while switch failure can interrupt the whole local network.</div>
-      </section>}
+              <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          <div className="rounded-xl border border-slate-800 bg-slate-950 p-4"><div className="text-xs font-bold text-cyan-300">Network scope</div><p className="mt-2 text-xs text-slate-400">LAN connects devices within a limited area; WAN spans larger geographic areas.</p></div>
+          <div className="rounded-xl border border-slate-800 bg-slate-950 p-4"><div className="text-xs font-bold text-cyan-300">OSI reference model</div><p className="mt-2 text-xs leading-5 text-slate-400">Physical, Data Link, Network, Transport, Session, Presentation and Application.</p></div>
+        </div>
+</section>}
     </div>
   );
 };
