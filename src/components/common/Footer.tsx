@@ -66,6 +66,15 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   Biology Laboratory
                 </button>
               </li>
+              <li>
+                <button
+                  onClick={() => onNavigate('subject', 'computer-science' as SubjectId)}
+                  className="hover:text-cyan-300 transition-colors flex items-center gap-2"
+                >
+                  <Cpu className="w-3.5 h-3.5 text-cyan-300" />
+                  Computer Science Lab
+                </button>
+              </li>
             </ul>
           </div>
 
@@ -126,10 +135,10 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
         <div className="pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-400">
           <div>
-            © {new Date().getFullYear()} SciNiraula Virtual STEM Laboratory. All scientific models mathematically grounded.
+            © {new Date().getFullYear()} SciNiraula Virtual STEM Laboratory. All scientific models mathematically grounded. <span className="mx-1 text-slate-600">•</span> Made by <span className="font-semibold text-slate-200">Sakshyam Niraula</span>.
           </div>
           <div className="flex items-center gap-4">
-            <span className="text-slate-400">Physics • Mathematics • Chemistry • Biology</span>
+            <span className="text-slate-400">Physics • Mathematics • Chemistry • Biology • Computer Science</span>
           </div>
         </div>
       </div>
