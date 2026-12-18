@@ -330,7 +330,7 @@ export const EXPERIMENTS: Experiment[] = [
     featured: false,
     status: 'active',
     estimatedMinutes: 25,
-  }
+  },
 
   // NEB-aligned practical catalogue additions. Simulations are marked active only
   // when an interactive workspace is available; guided practicals remain upcoming.
