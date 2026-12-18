@@ -141,7 +141,7 @@ export const AcademicResources: React.FC = () => {
         {(() => {
           const matchingSets = NEB_MCQ_BANK.filter((set) =>
             set.grade === selectedResource.grade &&
-            selectedResource.subject.toLowerCase().includes(set.subject.toLowerCase())
+            (selectedResource.subject.toLowerCase().includes(set.subject.toLowerCase()) || (set.subject === 'Accountancy' && selectedResource.subject.toLowerCase().includes('accounting')))
           );
           const activeSet = matchingSets.find((set) => set.subject === selectedMcqSubject) || matchingSets[0];
           if (!activeSet) return null;
