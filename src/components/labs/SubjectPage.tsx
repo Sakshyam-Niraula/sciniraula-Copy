@@ -197,9 +197,7 @@ export const SubjectPage: React.FC<SubjectPageProps> = ({
                     <span>Enter Workspace</span>
                   </button>
                 ) : (
-                  <span className="px-4 py-2 rounded-xl text-xs font-mono bg-slate-800/80 text-slate-400 border border-slate-700 text-center">
-                    Roadmap Phase 5
-                  </span>
+                  <button onClick={() => onNavigate("experiment", exp.id)} className="w-full sm:w-auto px-6 py-2.5 rounded-xl font-semibold text-xs bg-sky-500 hover:bg-sky-400 text-slate-950 transition-colors flex items-center justify-center gap-2"><Play className="w-3.5 h-3.5 fill-current"/><span>Enter Workspace</span></button>
                 )}
 
                 <button
