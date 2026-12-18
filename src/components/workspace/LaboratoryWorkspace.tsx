@@ -5,6 +5,7 @@ import { ProjectileMotionLab } from '../experiments/ProjectileMotionLab';
 import { FunctionExplorerLab } from '../experiments/FunctionExplorerLab';
 import { AtomicStructureLab } from '../experiments/AtomicStructureLab';
 import { CellExplorerLab } from '../experiments/CellExplorerLab';
+import { ComputerScienceLab } from '../experiments/ComputerScienceLab';
 import { AIAssistantDrawer } from './AIAssistantDrawer';
 import { ArrowLeft, Bookmark, CheckCircle, Sparkles, BookOpen, Target, Info, ShieldCheck } from 'lucide-react';
 
@@ -62,6 +63,8 @@ export const LaboratoryWorkspace: React.FC<LaboratoryWorkspaceProps> = ({
             onOpenAssistant={() => setIsAssistantOpen(true)}
           />
         );
+      case 'computer-practice-studio':
+        return <ComputerScienceLab />;
       case 'cell-explorer':
         return (
           <CellExplorerLab
