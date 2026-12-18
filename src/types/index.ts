@@ -1,4 +1,4 @@
-export type SubjectId = 'physics' | 'mathematics' | 'chemistry' | 'biology';
+export type SubjectId = 'physics' | 'mathematics' | 'chemistry' | 'biology' | 'computer-science';
 
 export type DifficultyLevel = 'Beginner' | 'Intermediate' | 'Advanced';
 
@@ -12,6 +12,8 @@ export interface Experiment {
   id: string;
   title: string;
   subjectId: SubjectId;
+  grade?: 11 | 12 | 'Both';
+  curriculumUnit?: string;
   difficulty: DifficultyLevel;
   description: string;
   shortDescription: string;
