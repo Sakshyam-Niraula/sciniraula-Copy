@@ -22,8 +22,8 @@ export const LABORATORIES: Laboratory[] = [
     accentColor: '#8b5cf6',
     badgeColor: 'bg-violet-500/20 text-violet-400 border-violet-500/30',
     gradient: 'from-violet-500/20 via-indigo-900/30 to-slate-900',
-    activeCount: 2,
-    upcomingCount: 3,
+    activeCount: 1,
+    upcomingCount: 4,
   },
   {
     id: 'chemistry',
@@ -34,8 +34,8 @@ export const LABORATORIES: Laboratory[] = [
     accentColor: '#06b6d4',
     badgeColor: 'bg-cyan-500/20 text-cyan-400 border-cyan-500/30',
     gradient: 'from-cyan-500/20 via-teal-900/30 to-slate-900',
-    activeCount: 1,
-    upcomingCount: 4,
+    activeCount: 2,
+    upcomingCount: 3,
   },
   {
     id: 'biology',
