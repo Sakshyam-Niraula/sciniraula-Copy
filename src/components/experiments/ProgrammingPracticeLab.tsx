@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Code2, Play, RotateCcw, CheckCircle2, Terminal, BookOpen, ChevronRight } from 'lucide-react';
+import { Code2, Play, RotateCcw, CheckCircle2, Terminal, BookOpen } from 'lucide-react';
 
 type Module = { id: string; title: string; grade: string; topic: string; description: string; code: string; task: string };
 const MODULES: Module[] = [
