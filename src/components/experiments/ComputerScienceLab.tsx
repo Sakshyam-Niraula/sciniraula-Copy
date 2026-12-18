@@ -240,7 +240,11 @@ export const ComputerScienceLab: React.FC = () => {
         <pre className="mt-4 overflow-x-auto rounded-xl border border-slate-800 bg-slate-950 p-4 text-xs text-emerald-300">{sqlText}</pre>
         {sqlView === 'average' ? <div className="mt-4 rounded-xl border border-slate-800 bg-slate-950 p-5"><div className="text-xs text-slate-400">AVG(score)</div><div className="mt-1 text-3xl font-bold text-cyan-300">{averageScore.toFixed(2)}</div></div> : <div className="mt-4 overflow-x-auto"><table className="w-full min-w-[320px] text-left text-sm"><thead className="text-xs text-slate-400"><tr><th className="p-2">ID</th><th className="p-2">Name</th><th className="p-2">Grade</th><th className="p-2">Score</th></tr></thead><tbody>{visibleStudents.map((student) => <tr key={student.id} className="border-t border-slate-800 text-slate-200"><td className="p-2">{student.id}</td><td className="p-2">{student.name}</td><td className="p-2">{student.grade}</td><td className="p-2">{student.score}</td></tr>)}</tbody></table></div>}
         <p className="mt-3 text-[11px] text-slate-500">Sample dataset only. No external or live database is connected.</p>
-      </section>}
+              <div className="mt-4 rounded-xl border border-slate-800 bg-slate-950 p-4">
+          <div className="text-xs font-bold text-cyan-300">Grade 12 • DBMS concepts</div>
+          <p className="mt-2 text-xs leading-5 text-slate-400">Review fields, records, primary keys, relational tables, DDL, DML and the purpose of normalization (1NF–3NF). The example table is deliberately small so you can focus on query structure.</p>
+        </div>
+</section>}
 
       {tab === 'security' && <section className="rounded-2xl border border-slate-800 bg-slate-900/70 p-5 sm:p-6">
         <h3 className="text-lg font-bold text-white">Digital citizenship, multimedia and information security</h3>
@@ -250,7 +254,11 @@ export const ComputerScienceLab: React.FC = () => {
           <div className="rounded-xl border border-slate-800 bg-slate-950 p-4"><div className="text-sm font-bold text-cyan-300">Security checklist</div><ul className="mt-3 list-disc space-y-1 pl-5 text-xs leading-5 text-slate-300"><li>Use unique, strong passwords and multi-factor authentication.</li><li>Keep software and devices updated.</li><li>Check links and attachments before opening.</li><li>Protect personal information and respect others’ privacy.</li><li>Credit creators and respect intellectual property.</li></ul></div>
         </div>
         <div className="mt-4 rounded-xl border border-slate-800 bg-slate-950 p-4 text-xs leading-5 text-slate-300"><span className="font-semibold text-cyan-300">Reflection:</span> Explain how a digital signature can help verify the authenticity and integrity of a digital document.</div>
-      </section>}
+              <div className="mt-4 rounded-xl border border-slate-800 bg-slate-950 p-4">
+          <div className="text-xs font-bold text-cyan-300">Grade 12 • Recent trends in ICT</div>
+          <p className="mt-2 text-xs leading-5 text-slate-400">Explore how artificial intelligence, cloud computing, the Internet of Things and newer digital services affect everyday life, education and work. Consider benefits, limitations, privacy and responsible use.</p>
+        </div>
+</section>}
 
       {tab === 'network' && <section className="rounded-2xl border border-slate-800 bg-slate-900/70 p-5 sm:p-6">
         <h3 className="text-lg font-bold text-white">Basic network topology</h3>
