@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Experiment } from '../../types';
-import { ExperimentVisualizer } from './ExperimentVisualizer';
+import { InteractiveExperimentVisual } from './InteractiveExperimentVisual';
 import { BookOpen, CheckCircle2, ClipboardList, Lightbulb, FlaskConical } from 'lucide-react';
 
 interface Props { experiment: Experiment; }
@@ -20,7 +20,7 @@ export const GuidedExperimentLab: React.FC<Props> = ({ experiment }) => {
         <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-300">{experiment.description}</p>
         <p className="mt-4 text-xs text-slate-400">NEB {experiment.grade === 'Both' ? 'Grades 11–12' : `Grade ${experiment.grade || '11–12'}`} · {experiment.curriculumUnit || 'Curriculum-aligned investigation'} · About {experiment.estimatedMinutes} minutes</p>
       </section>
-      <ExperimentVisualizer experiment={experiment} />
+      <InteractiveExperimentVisual experiment={experiment} />
       <section className="grid gap-5 lg:grid-cols-2">
         <div className="rounded-2xl border border-slate-800 bg-slate-900/70 p-5">
           <div className="flex items-center gap-2 text-sm font-bold text-white"><CheckCircle2 className="h-4 w-4 text-cyan-300"/> Learning objectives</div>
