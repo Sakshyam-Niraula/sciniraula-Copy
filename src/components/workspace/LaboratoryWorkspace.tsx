@@ -69,7 +69,7 @@ export const LaboratoryWorkspace: React.FC<LaboratoryWorkspaceProps> = ({
           />
         );
       case 'computer-practice-studio':
-        return <ComputerScienceLab />;
+        return <ComputerScienceLab experimentId={experiment.id} />;
       case 'physics-pendulum-practical':
         return <PendulumLab onUpdateTelemetry={handleUpdateTelemetry} onOpenAssistant={() => setIsAssistantOpen(true)} />;
       case 'chemistry-titration-practical':
@@ -84,9 +84,8 @@ export const LaboratoryWorkspace: React.FC<LaboratoryWorkspaceProps> = ({
           />
         );
       default:
-        return (
-          <GuidedExperimentLab experiment={experiment} />
-        );
+        if (experiment.subjectId === 'computer-science') return <ComputerScienceLab experimentId={experiment.id} />;
+        return <GuidedExperimentLab experiment={experiment} />;
     }
   };
 
