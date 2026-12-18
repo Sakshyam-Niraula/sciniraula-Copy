@@ -70,7 +70,7 @@ export const ComputerScienceLab: React.FC = () => {
       ? 'SELECT AVG(score) FROM students;'
       : 'SELECT * FROM students;';
 
-  const previewDocument = `<!doctype html><html><head><meta name="viewport" content="width=device-width, initial-scale=1"></head><body>${htmlCode}</body></html>`;
+  const previewDocument = `<!doctype html><html><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline';"><meta name="viewport" content="width=device-width, initial-scale=1"></head><body>${htmlCode}</body></html>`;
 
   return (
     <div className="space-y-6">
