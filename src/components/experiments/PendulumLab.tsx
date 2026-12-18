@@ -9,12 +9,13 @@ export const PendulumLab: React.FC<Props> = ({ onUpdateTelemetry }) => {
   const [angle, setAngle] = useState(10);
   const [trials, setTrials] = useState(10);
   const [recorded, setRecorded] = useState<number[]>([]);
+  const [observations, setObservations] = useState<{ length: number; period: number; periodSquared: number }[]>([]);
   const period = useMemo(() => 2 * Math.PI * Math.sqrt(length / gravity), [length, gravity]);
   const totalTime = period * trials;
   const theoreticalTime = totalTime;
   const measuredTime = recorded.length ? recorded.reduce((a,b)=>a+b,0)/recorded.length : null;
   const pushTelemetry = () => onUpdateTelemetry?.({ length, gravity, initialAngle: angle, oscillations: trials }, { theoreticalPeriod: period, theoreticalTime, measuredTime });
-  const reset = () => { setLength(0.75); setGravity(9.81); setAngle(10); setTrials(10); setRecorded([]); };
+  const reset = () => { setLength(0.75); setGravity(9.81); setAngle(10); setTrials(10); setRecorded([]); setObservations([]); };
   const bobX = 180 + Math.sin(angle * Math.PI / 180) * 115;
   const bobY = 45 + Math.cos(angle * Math.PI / 180) * 115;
   return <div className="space-y-5">
@@ -40,10 +41,11 @@ export const PendulumLab: React.FC<Props> = ({ onUpdateTelemetry }) => {
           <label className="block text-xs font-semibold text-slate-300">Initial angle: <span className="text-cyan-300">{angle}°</span><input className="mt-2 w-full accent-sky-400" type="range" min="2" max="30" step="1" value={angle} onChange={e=>setAngle(Number(e.target.value))}/></label>
           <label className="block text-xs font-semibold text-slate-300">Oscillations to time: <span className="text-cyan-300">{trials}</span><input className="mt-2 w-full accent-sky-400" type="range" min="5" max="30" step="1" value={trials} onChange={e=>setTrials(Number(e.target.value))}/></label>
           <div className="rounded-xl border border-sky-500/20 bg-sky-500/5 p-4"><div className="text-xs font-bold text-sky-300">Predicted time for {trials} oscillations</div><div className="mt-1 text-2xl font-black text-white">{theoreticalTime.toFixed(2)} s</div><p className="mt-1 text-[11px] leading-5 text-slate-400">Model assumes a light string, point bob, negligible friction and a small initial angle.</p></div>
-          <button onClick={pushTelemetry} className="w-full rounded-xl bg-sky-500 px-4 py-3 text-sm font-bold text-slate-950 hover:bg-sky-400">Send measurements to lab record</button>
+          <div className="grid gap-2 sm:grid-cols-2"><button onClick={() => setObservations(rows => [...rows, { length, period, periodSquared: period * period }])} className="w-full rounded-xl border border-sky-500/40 px-4 py-3 text-sm font-bold text-sky-200 hover:bg-sky-500/10">Record this trial</button><button onClick={pushTelemetry} className="w-full rounded-xl bg-sky-500 px-4 py-3 text-sm font-bold text-slate-950 hover:bg-sky-400">Send measurements to lab record</button></div>
         </div>
       </div>
     </section>
+    <section className="rounded-2xl border border-slate-800 bg-slate-900/70 p-5"><div className="flex flex-wrap items-center justify-between gap-2"><h3 className="font-bold text-white">Observation table</h3><span className="text-xs text-slate-500">{observations.length} recorded trial(s)</span></div><div className="mt-3 overflow-x-auto"><table className="w-full text-left text-xs"><thead className="text-slate-400"><tr><th className="p-2">Trial</th><th className="p-2">Length (m)</th><th className="p-2">Period T (s)</th><th className="p-2">T² (s²)</th></tr></thead><tbody>{observations.map((o,i)=><tr key={i} className="border-t border-slate-800 text-slate-300"><td className="p-2">{i+1}</td><td className="p-2 font-mono">{o.length.toFixed(2)}</td><td className="p-2 font-mono">{o.period.toFixed(3)}</td><td className="p-2 font-mono">{o.periodSquared.toFixed(3)}</td></tr>)}</tbody></table>{observations.length===0&&<p className="p-3 text-xs text-slate-500">Adjust the string length and record several trials to compare T² with L.</p>}</div></section>
     <section className="rounded-2xl border border-slate-800 bg-slate-900/70 p-5"><h3 className="font-bold text-white">Investigation notes</h3><div className="mt-3 grid gap-3 sm:grid-cols-2"><div className="rounded-xl bg-slate-950 p-4"><div className="text-xs text-sky-300">Working equation</div><p className="mt-2 font-mono text-sm text-white">T = 2π √(L / g)</p><p className="mt-2 text-xs text-slate-400">For small oscillations, period increases with the square root of length.</p></div><div className="rounded-xl bg-slate-950 p-4"><div className="text-xs text-sky-300">Try this</div><p className="mt-2 text-sm text-slate-300">Double the string length. Does the period double, or does it increase by a smaller factor?</p><p className="mt-2 text-xs text-slate-500">Compare your results while keeping gravity unchanged.</p></div></div><p className="mt-3 text-[11px] text-slate-500">This is a mathematical simulation. A real practical should be performed only with normal school-lab supervision.</p></section>
   </div>;
 };
