@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { NEB_2078_ARCHIVE } from '../../data/neb2078Archive';
+import { NEB_MCQ_BANK } from '../../data/nebMcqBank';
 import { BookOpen, FileText, ClipboardList, GraduationCap, Search, SlidersHorizontal, Download, BookMarked, Sparkles, ArrowUpRight, Filter, Library, FlaskConical, Calculator, BriefcaseBusiness, Scale, Palette, MonitorPlay, Clock3 } from 'lucide-react';
 
 type ResourceType = 'PYQ' | 'Notes' | 'Model Set' | 'Solutions' | 'Practice Test' | 'School Final';
@@ -93,6 +94,7 @@ export const AcademicResources: React.FC = () => {
   const [type, setType] = useState('all');
   const [query, setQuery] = useState('');
   const [selectedResource, setSelectedResource] = useState<AcademicResource | null>(null);\n  const [quizAnswers, setQuizAnswers] = useState<Record<number, number>>({});\n  const [quizSubmitted, setQuizSubmitted] = useState(false);
+  const [selectedMcqSubject, setSelectedMcqSubject] = useState('');
   const availableSubjects = useMemo(() => stream === 'all' ? Array.from(new Set(Object.values(SUBJECTS).flat())).sort() : (SUBJECTS[stream as Stream] || []), [stream]);
   const filtered = useMemo(() => ALL_RESOURCES.filter((r) => {
     const text = (r.title + ' ' + r.description + ' ' + r.subject + ' ' + r.stream + ' ' + r.type).toLowerCase();
@@ -126,7 +128,7 @@ export const AcademicResources: React.FC = () => {
       </div>
       <div className="mt-4 flex flex-col gap-3 sm:flex-row"><div className="relative flex-1"><Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" /><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search papers, chapters or subjects..." className="w-full rounded-xl border border-slate-700 bg-slate-900 py-3 pl-10 pr-4 text-sm text-white outline-none placeholder:text-slate-500 focus:border-sky-400" /></div><button onClick={reset} className="rounded-xl border border-slate-700 px-4 py-3 text-sm font-semibold text-slate-300 transition hover:border-sky-400/40 hover:text-white"><Filter className="mr-2 inline h-4 w-4" />Reset filters</button></div>
       <div className="mt-6 flex items-center justify-between border-b border-slate-800 pb-4"><p className="text-sm text-slate-300"><span className="font-bold text-white">{filtered.length}</span> resources found</p><span className="text-xs text-slate-500">Archive catalogue + available study resources</span></div>
-      {filtered.length ? <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">{filtered.map((r) => <article key={r.id} className="rounded-2xl border border-slate-800 bg-slate-900/70 p-5 transition hover:border-sky-400/30"><div className="flex items-center justify-between gap-2"><span className="rounded-md border border-sky-400/20 bg-sky-400/10 px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-sky-300">{r.type}</span><span className="text-xs text-slate-500">Grade {r.grade}</span></div><h3 className="mt-4 font-bold text-white">{r.title}</h3><p className="mt-2 text-sm leading-6 text-slate-400">{r.description}</p><div className="mt-4 flex flex-wrap gap-2 text-xs text-slate-400"><span>{r.stream}</span><span>•</span><span>{r.subject}</span>{r.year && <><span>•</span><span>{r.year}</span></>}</div><button type="button" onClick={() => { setSelectedResource(r); setQuizAnswers({}); setQuizSubmitted(false); }} className="mt-5 inline-flex items-center gap-2 rounded-lg bg-sky-500 px-4 py-2 text-xs font-bold text-slate-950 hover:bg-sky-400"><BookOpen className="h-3.5 w-3.5" />Open in SciNiraula<ArrowUpRight className="h-3.5 w-3.5" /></button></article>)}</div> : <div className="mt-6 rounded-2xl border border-dashed border-sky-400/25 bg-slate-900/50 px-5 py-12 text-center sm:px-10"><div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-sky-400/20 bg-sky-400/10 text-sky-300"><Library className="h-7 w-7" /></div><h3 className="mt-5 text-xl font-bold text-white">{ALL_RESOURCES.length === 0 ? 'The resource library is being prepared' : 'No matching resources yet'}</h3><p className="mx-auto mt-2 max-w-xl text-sm leading-6 text-slate-400">{ALL_RESOURCES.length === 0 ? 'We are organising NEB papers, notes and model sets by grade and subject. Resources will appear here after their source, accuracy and sharing permissions have been checked.' : 'Try another grade, study area or resource type, or reset your filters to see everything available.'}</p><button onClick={reset} className="mt-6 rounded-xl border border-slate-700 px-4 py-2.5 text-sm font-semibold text-slate-200 transition hover:border-sky-400/40 hover:text-white">Clear filters</button></div>}
+      {filtered.length ? <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">{filtered.map((r) => <article key={r.id} className="rounded-2xl border border-slate-800 bg-slate-900/70 p-5 transition hover:border-sky-400/30"><div className="flex items-center justify-between gap-2"><span className="rounded-md border border-sky-400/20 bg-sky-400/10 px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-sky-300">{r.type}</span><span className="text-xs text-slate-500">Grade {r.grade}</span></div><h3 className="mt-4 font-bold text-white">{r.title}</h3><p className="mt-2 text-sm leading-6 text-slate-400">{r.description}</p><div className="mt-4 flex flex-wrap gap-2 text-xs text-slate-400"><span>{r.stream}</span><span>•</span><span>{r.subject}</span>{r.year && <><span>•</span><span>{r.year}</span></>}</div><button type="button" onClick={() => { setSelectedResource(r); setQuizAnswers({}); setQuizSubmitted(false); setSelectedMcqSubject(''); }} className="mt-5 inline-flex items-center gap-2 rounded-lg bg-sky-500 px-4 py-2 text-xs font-bold text-slate-950 hover:bg-sky-400"><BookOpen className="h-3.5 w-3.5" />Open in SciNiraula<ArrowUpRight className="h-3.5 w-3.5" /></button></article>)}</div> : <div className="mt-6 rounded-2xl border border-dashed border-sky-400/25 bg-slate-900/50 px-5 py-12 text-center sm:px-10"><div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-sky-400/20 bg-sky-400/10 text-sky-300"><Library className="h-7 w-7" /></div><h3 className="mt-5 text-xl font-bold text-white">{ALL_RESOURCES.length === 0 ? 'The resource library is being prepared' : 'No matching resources yet'}</h3><p className="mx-auto mt-2 max-w-xl text-sm leading-6 text-slate-400">{ALL_RESOURCES.length === 0 ? 'We are organising NEB papers, notes and model sets by grade and subject. Resources will appear here after their source, accuracy and sharing permissions have been checked.' : 'Try another grade, study area or resource type, or reset your filters to see everything available.'}</p><button onClick={reset} className="mt-6 rounded-xl border border-slate-700 px-4 py-2.5 text-sm font-semibold text-slate-200 transition hover:border-sky-400/40 hover:text-white">Clear filters</button></div>}
     </div></section>
     <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8"><div className="rounded-2xl border border-sky-400/15 bg-gradient-to-br from-[#0d1c32] via-[#0b1426] to-[#101027] p-6 sm:p-8"><div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between"><div className="max-w-2xl"><div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-cyan-300"><Clock3 className="h-4 w-4" /> Built for focused preparation</div><h2 className="mt-3 text-2xl font-bold text-white">One organised place for your NEB preparation.</h2><p className="mt-2 text-sm leading-6 text-slate-300">The library is designed to grow subject by subject. We will prioritise accurate, clearly labelled materials over filling the page with unverified downloads.</p></div><div className="shrink-0 rounded-xl border border-slate-700 bg-slate-950/50 p-4 text-sm text-slate-300"><div className="font-semibold text-white">SciNiraula Academic Centre</div><div className="mt-1 text-xs text-slate-500">Explore • Revise • Practise</div></div></div></div></section>
 
@@ -136,21 +138,40 @@ export const AcademicResources: React.FC = () => {
         <p className="mt-4 text-sm leading-7 text-slate-300">{selectedResource.description}</p>
         <div className="mt-5 rounded-xl border border-amber-400/20 bg-amber-400/5 p-4"><p className="text-sm font-semibold text-amber-200">{selectedResource.id.startsWith('g12-2078-') ? '2078 paper located — local publishing permission required' : 'This resource is catalogued but not hosted on SciNiraula yet.'}</p><p className="mt-2 text-sm leading-6 text-slate-400">{selectedResource.description} We will not send students to another education website or republish restricted PDFs without permission.</p></div>
         
-        {selectedResource.id === 'g12-2078-physics' && <div className="mt-6 rounded-xl border border-sky-400/20 bg-slate-950/60 p-4">
-          <div className="flex flex-wrap items-center justify-between gap-2"><h3 className="font-bold text-white">Try a short Physics practice set</h3><span className="text-[10px] font-bold uppercase tracking-wider text-cyan-300">Original SciNiraula practice</span></div>
-          <p className="mt-1 text-xs leading-5 text-slate-400">These are newly written revision questions, not transcriptions of the restricted 2078 paper.</p>
-          {[
-            { q: 'The radius of gyration k of a body of mass m and moment of inertia I is:', a: ['k = I/m', 'k = √(I/m)', 'k = m/I', 'k = (I/m)²'], correct: 1, why: 'By definition, I = mk², so k = √(I/m).' },
-            { q: 'For an ideal gas undergoing an isothermal change, which quantity remains constant?', a: ['Pressure', 'Volume', 'Temperature', 'Internal energy only for every gas'], correct: 2, why: 'Isothermal means the temperature remains constant throughout the process.' },
-            { q: 'In Young’s double-slit experiment, fringe width increases when:', a: ['Slit separation increases', 'Wavelength decreases', 'Screen distance increases', 'Both slits are covered'], correct: 2, why: 'Fringe width β = λD/d, so increasing screen distance D increases β.' }
-          ].map((item, index) => <div key={item.q} className="mt-5 border-t border-slate-800 pt-4">
-            <p className="text-sm font-semibold text-slate-100">{index + 1}. {item.q}</p>
-            <div className="mt-3 grid gap-2 sm:grid-cols-2">{item.a.map((option, optionIndex) => <label key={option} className={'flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 text-sm ' + (quizAnswers[index] === optionIndex ? 'border-sky-400 bg-sky-400/10 text-white' : 'border-slate-700 text-slate-300')}><input type="radio" name={'physics-' + index} checked={quizAnswers[index] === optionIndex} onChange={() => { setQuizAnswers((current) => ({ ...current, [index]: optionIndex })); setQuizSubmitted(false); }} />{option}</label>)}</div>
-            {quizSubmitted && <p className="mt-2 text-xs leading-5 text-cyan-200">Answer: {item.a[item.correct]}. {item.why}</p>}
-          </div>)}
-          <div className="mt-5 flex flex-wrap items-center gap-3"><button type="button" onClick={() => setQuizSubmitted(true)} disabled={Object.keys(quizAnswers).length !== 3} className="rounded-lg bg-sky-500 px-4 py-2 text-xs font-bold text-slate-950 disabled:cursor-not-allowed disabled:opacity-40">Check answers</button>{quizSubmitted && <span className="text-sm font-semibold text-white">Score: {[1,2,3].filter((index) => quizAnswers[index - 1] === [1,2,2][index - 1]).length}/3</span>}</div>
-        </div>}
-\n        <div className="mt-5 flex flex-wrap gap-2 text-xs text-slate-400"><span>Grade {selectedResource.grade}</span><span>•</span><span>{selectedResource.stream}</span><span>•</span><span>{selectedResource.subject}</span><span>•</span><span>{selectedResource.year || selectedResource.type}</span></div>
+        {(() => {
+          const matchingSets = NEB_MCQ_BANK.filter((set) =>
+            set.grade === selectedResource.grade &&
+            selectedResource.subject.toLowerCase().includes(set.subject.toLowerCase())
+          );
+          const activeSet = matchingSets.find((set) => set.subject === selectedMcqSubject) || matchingSets[0];
+          if (!activeSet) return null;
+          const score = activeSet.questions.filter((question, index) => quizAnswers[index] === question.answer).length;
+          return <div className="mt-6 rounded-xl border border-sky-400/20 bg-slate-950/60 p-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h3 className="font-bold text-white">MCQ practice — {activeSet.subject}</h3>
+              <span className="text-[10px] font-bold uppercase tracking-wider text-cyan-300">Original SciNiraula questions</span>
+            </div>
+            <p className="mt-1 text-xs leading-5 text-slate-400">Attempt the questions and check your answers for explanations. These are original revision questions, not copied from past papers.</p>
+            {matchingSets.length > 1 && <label className="mt-4 block text-xs font-semibold text-slate-400">CHOOSE SUBJECT
+              <select value={activeSet.subject} onChange={(event) => { setSelectedMcqSubject(event.target.value); setQuizAnswers({}); setQuizSubmitted(false); }} className="mt-2 w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white">
+                {matchingSets.map((set) => <option key={set.subject} value={set.subject}>{set.subject}</option>)}
+              </select>
+            </label>}
+            {activeSet.questions.map((item, index) => <div key={item.q} className="mt-5 border-t border-slate-800 pt-4">
+              <p className="text-sm font-semibold text-slate-100">{index + 1}. {item.q}</p>
+              <div className="mt-3 grid gap-2 sm:grid-cols-2">{item.options.map((option, optionIndex) => <label key={option} className={'flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 text-sm ' + (quizAnswers[index] === optionIndex ? 'border-sky-400 bg-sky-400/10 text-white' : 'border-slate-700 text-slate-300')}>
+                <input type="radio" name={'mcq-' + activeSet.grade + '-' + activeSet.subject + '-' + index} checked={quizAnswers[index] === optionIndex} onChange={() => { setQuizAnswers((current) => ({ ...current, [index]: optionIndex })); setQuizSubmitted(false); }} />{option}
+              </label>)}</div>
+              {quizSubmitted && <p className="mt-2 text-xs leading-5 text-cyan-200">Answer: {item.options[item.answer]}. {item.explanation}</p>}
+            </div>)}
+            <div className="mt-5 flex flex-wrap items-center gap-3">
+              <button type="button" onClick={() => setQuizSubmitted(true)} disabled={Object.keys(quizAnswers).length !== activeSet.questions.length} className="rounded-lg bg-sky-500 px-4 py-2 text-xs font-bold text-slate-950 disabled:cursor-not-allowed disabled:opacity-40">Check answers</button>
+              <button type="button" onClick={() => { setQuizAnswers({}); setQuizSubmitted(false); }} className="rounded-lg border border-slate-700 px-4 py-2 text-xs font-semibold text-slate-300">Try again</button>
+              {quizSubmitted && <span className="text-sm font-semibold text-white">Score: {score}/{activeSet.questions.length}</span>}
+            </div>
+          </div>;
+        })()}
+        <div className="mt-5 flex flex-wrap gap-2 text-xs text-slate-400"><span>Grade {selectedResource.grade}</span><span>•</span><span>{selectedResource.stream}</span><span>•</span><span>{selectedResource.subject}</span><span>•</span><span>{selectedResource.year || selectedResource.type}</span></div>
         <button type="button" onClick={() => setSelectedResource(null)} className="mt-6 rounded-xl bg-sky-500 px-4 py-2.5 text-sm font-bold text-slate-950">Back to library</button>
       </div>
     </div>}
