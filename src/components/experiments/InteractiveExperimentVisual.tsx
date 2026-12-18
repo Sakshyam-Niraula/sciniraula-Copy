@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Play, Pause, RotateCcw, Activity, SlidersHorizontal } from 'lucide-react';
 import { Experiment } from '../../types';
 
@@ -9,6 +9,11 @@ export const InteractiveExperimentVisual: React.FC<Props> = ({ experiment }) => 
   const [playing, setPlaying] = useState(true);
   const [showLabels, setShowLabels] = useState(true);
   const id = experiment.id.toLowerCase();
+  useEffect(() => {
+    if (!playing) return;
+    const timer = window.setInterval(() => setValue(current => current >= 100 ? 0 : current + 2), 180);
+    return () => window.clearInterval(timer);
+  }, [playing]);
   const kind = useMemo(() => {
     if (/pendulum|simple-harmonic/.test(id)) return 'pendulum';
     if (/wave/.test(id)) return 'wave';
