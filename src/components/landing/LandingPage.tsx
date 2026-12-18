@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { LABORATORIES, EXPERIMENTS } from '../../data/laboratories';
 import { SubjectId } from '../../types';
-import { ArrowRight, Play, Atom, Sigma, FlaskConical, Dna, CheckCircle2, Sliders, LineChart, Sparkles, BookOpen, Layers } from 'lucide-react';
+import { ArrowRight, Play, Atom, Sigma, FlaskConical, Dna, Cpu, CheckCircle2, Sliders, LineChart, Sparkles, BookOpen, Layers } from 'lucide-react';
 
 interface LandingPageProps {
   onNavigate: (view: string, subParam?: any) => void;
@@ -113,6 +113,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
       case 'mathematics': return Sigma;
       case 'chemistry': return FlaskConical;
       case 'biology': return Dna;
+      case 'computer-science': return Cpu;
     }
   };
 
@@ -144,7 +145,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
 
           {/* Supporting Message */}
           <p className="text-lg sm:text-xl text-slate-300 max-w-2xl mx-auto mb-10 leading-relaxed font-normal">
-            Explore scientific concepts through interactive virtual laboratories, real-time kinematic simulations, and AI-assisted experimentation.
+            Explore NEB-aligned science and computer science through interactive virtual laboratories, guided practicals, simulations and AI-assisted learning.
           </p>
 
           {/* CTA Buttons */}
@@ -170,7 +171,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
           {/* Live Quick Metrics bar */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl mx-auto pt-6 border-t border-slate-800/80">
             <div className="p-3 rounded-lg bg-slate-900/40 border border-slate-800 text-left">
-              <div className="text-xl font-mono-num font-bold text-sky-400">4 Labs</div>
+              <div className="text-xl font-mono-num font-bold text-sky-400">5 Labs</div>
               <div className="text-xs text-slate-400">Physics, Math, Chem, Bio</div>
             </div>
             <div className="p-3 rounded-lg bg-slate-900/40 border border-slate-800 text-left">
