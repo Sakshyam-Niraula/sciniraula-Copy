@@ -155,7 +155,7 @@ export const ComputerScienceLab: React.FC = () => {
           {/^[01]+$/.test(binaryA) && /^[01]+$/.test(binaryB) ? <div className="mt-3 grid gap-2 text-xs sm:grid-cols-3">
             <div className="rounded-lg bg-slate-900 p-3"><span className="text-slate-400">A + B</span><div className="mt-1 font-mono font-bold text-cyan-300">{(Number.parseInt(binaryA, 2) + Number.parseInt(binaryB, 2)).toString(2)}</div></div>
             <div className="rounded-lg bg-slate-900 p-3"><span className="text-slate-400">One’s complement of A</span><div className="mt-1 font-mono font-bold text-cyan-300">{binaryA.replace(/[01]/g, (bit) => bit === '0' ? '1' : '0')}</div></div>
-            <div className="rounded-lg bg-slate-900 p-3"><span className="text-slate-400">Two’s complement of A</span><div className="mt-1 font-mono font-bold text-cyan-300">{((2 ** binaryA.length) - Number.parseInt(binaryA, 2)) % (2 ** binaryA.length).toString(2).padStart(binaryA.length, '0')}</div></div>
+            <div className="rounded-lg bg-slate-900 p-3"><span className="text-slate-400">Two’s complement of A</span><div className="mt-1 font-mono font-bold text-cyan-300">{((2 ** binaryA.length - Number.parseInt(binaryA, 2)) % (2 ** binaryA.length)).toString(2).padStart(binaryA.length, '0')}</div></div>
           </div> : <p className="mt-2 text-xs text-amber-300">Use only 0 and 1 in the binary inputs.</p>}
         </div>
       )}
