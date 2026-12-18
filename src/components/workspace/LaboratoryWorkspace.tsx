@@ -9,6 +9,7 @@ import { ComputerScienceLab } from '../experiments/ComputerScienceLab';
 import { PendulumLab } from '../experiments/PendulumLab';
 import { TitrationLab } from '../experiments/TitrationLab';
 import { MicroscopyLab } from '../experiments/MicroscopyLab';
+import { GuidedExperimentLab } from '../experiments/GuidedExperimentLab';
 import { AIAssistantDrawer } from './AIAssistantDrawer';
 import { PracticalReport } from './PracticalReport';
 import { ArrowLeft, Bookmark, CheckCircle, Sparkles, BookOpen, Target, Info, ShieldCheck } from 'lucide-react';
@@ -84,9 +85,7 @@ export const LaboratoryWorkspace: React.FC<LaboratoryWorkspaceProps> = ({
         );
       default:
         return (
-          <div className="p-12 text-center text-slate-400">
-            Selected experiment is in active development.
-          </div>
+          <GuidedExperimentLab experiment={experiment} />
         );
     }
   };
